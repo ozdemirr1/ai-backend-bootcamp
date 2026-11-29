@@ -1,6 +1,20 @@
 # Weekly Status
 
-## Current checkpoint — 28 November 2026: Week 20 plan prepared
+## Current checkpoint — 29 November 2026: planned 24 November learning complete
+
+The learner completed the isolated Celery producer/broker/worker lab and explained
+why task ID creation does not prove execution. OpsDesk now has a manual simulation
+task plus separate Compose broker/worker services. Local checks: 13 focused tests,
+867 non-integration tests, Ruff/format, Docker build and a real queued-message
+worker smoke run passed. No DB or Ticket creation integration was introduced.
+
+See the [Week 20 report](weekly-reports/week-20.md) for evidence and limitations.
+Final learner review is complete, including broker-loss/replay and least-privilege
+boundaries. Remote CI is tracked separately from local evidence. Nothing was
+deleted; no live deployment or hosted Redis enablement occurred. Remaining Week 20
+reliability slices keep their original order.
+
+## Previous checkpoint — 28 November 2026: Week 20 plan prepared
 
 Week 19 product PR #53 merged as `2fbe552`; education PR #19 merged as `3c3051a`.
 All five product workflows passed at the merge commit. The next uncompleted

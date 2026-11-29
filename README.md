@@ -13,8 +13,9 @@ Redis cache/rate limiting, Celery retry/idempotency and expanded CI with basic
 Linux/logging. Weekly plans: [17](weekly-reports/week-17-plan.md),
 [18](weekly-reports/week-18-plan.md), [19](weekly-reports/week-19-plan.md),
 [20](weekly-reports/week-20-plan.md). Week 19 product and learning PRs have merged;
-Week 20 Celery implementation has not started. The next learning slice is the
-original 24 November task. GitHub Actions fundamentals, incremental examples and
+Week 20's first Celery/Compose simulation was verified locally on 29 November.
+The original 24 November learner review is complete; later reliability work has
+not started. GitHub Actions fundamentals, incremental examples and
 independent failure diagnosis are included; existing test counts do not replace learning. Existing frontend behavior stays; no new React/AI/Kubernetes scope.
 
 Month 05 started on **4 November 2026**; original planned closure is 30 November.

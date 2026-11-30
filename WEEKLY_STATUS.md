@@ -1,6 +1,21 @@
 # Weekly Status
 
-## Current checkpoint — 29 November 2026: planned 24 November learning complete
+## Current checkpoint — 30 November 2026: planned 25 November work closed
+
+Learner retry/backoff/jitter exercise and explanation passed. OpsDesk now includes
+an opt-in, production-blocked failure lab and a prefork worker with time limits.
+Real worker checks observed transient recovery, permanent failure, three-retry
+exhaustion, soft/hard timeout and successful work in a replacement child. Local
+regressions: 883 passed; Ruff, format and Docker build passed. No durable task
+outcome, idempotency or outbox is claimed. Final learner review is complete:
+hard termination does not undo side effects, and broker and task timeouts protect
+different stages. Product `2b0a58d` is published on the Week 20 branch and all five
+exact-head workflows passed. This documentation checkpoint records the learning
+closure; no main merge or hosted deployment occurred. Real worker integration
+remains local evidence, distinct from existing remote CI checks.
+See the [Week 20 report](weekly-reports/week-20.md).
+
+## Previous checkpoint — 29 November 2026: planned 24 November learning complete
 
 The learner completed the isolated Celery producer/broker/worker lab and explained
 why task ID creation does not prove execution. OpsDesk now has a manual simulation

@@ -42,3 +42,41 @@ broker messages, and why a logging-only worker needs neither PostgreSQL credenti
 nor migration readiness. Review clarified that lost messages are not necessarily
 unrecoverable when durable intent and an explicit replay mechanism exist; the
 later outbox slice addresses that boundary. No such recovery exists in this demo.
+
+## 30 November — planned 25 November retry and timeout
+
+The learner ran the pure-Python policy example: eventual success required three
+attempts/two retries, permanent input failure one attempt/no retry, and persistent
+temporary failure four attempts/three retries. They explained that retry excludes
+the initial attempt and unchanged invalid input cannot benefit from repetition.
+
+Backoff caps are 1/2/4 seconds. Full jitter chooses a delay between zero and the
+current cap, so individual delays need not increase. A fixed seed is only a
+reproducible teaching device, not the real worker's retry policy. Celery countdown
+schedules another delivery; it does not sleep inside the current task to wait.
+
+Only explicitly classified temporary simulation errors are retried. Permanent
+errors and soft time-limit exceptions fail without automatic retry. Retry may
+repeat side effects and is not durable idempotency; that remains the next slice.
+
+Broker connect/socket timeout (3 seconds), per-execution soft/hard limits and CI
+whole-job timeout protect different boundaries. Time limits do not include queue
+waiting or earlier attempts and cannot undo external effects. Operation-specific
+I/O timeouts remain the first protection; hard termination is a last boundary.
+
+The worker moved from solo to Linux prefork, concurrency 1. Normal task limits
+are 5/10 seconds. Opt-in lab tasks use 2/4 seconds, deliberately blocking only
+synthetic work. The hard-limit scenario ignores the soft exception solely to
+demonstrate child termination. The next task ran in a replacement child.
+
+The lab is unregistered by default and prohibited when environment is production.
+It has no result backend, DB or real notification side effect. Terminal failure
+is currently log evidence, not a persisted failed-job record. Early acknowledgement
+and lack of outbox mean no lost-work recovery claim is justified.
+
+Final learner review completed on 30 November. The learner explained that hard
+termination provides no guaranteed in-task cleanup and does not undo already
+committed or external side effects. Retrying after an ambiguous outcome can
+duplicate effects without durable idempotency. They also distinguished the
+broker connection timeout from task soft/hard execution limits: connecting within
+three seconds says nothing about the duration of the subsequent task.

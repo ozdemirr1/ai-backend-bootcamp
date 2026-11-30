@@ -75,3 +75,80 @@ Product commit `6f20b5664af293baf5d0326107975b29943a2922` was pushed to
 This education checkpoint records the implementation evidence and learner review.
 Remote checks were not yet verified at the time of this publication record.
 No PR merge, deployment, container deletion or volume deletion was performed.
+
+## 30 November — planned 25 November local retry/timeout verification
+
+Before work, product head `6f20b56` was clean. All five exact-head CI runs were
+successful: Backend 46290181460, Frontend 46290181284, Docker 46290181253,
+PostgreSQL 46290181293 and Redis 46290181237. Docker answered, Compose config was
+valid and disk had 7.8 GiB available. Existing services were stopped.
+
+The learner completed the deterministic Python exercise and correctly explained
+the initial attempt versus retry count and the cost of retrying permanent errors.
+This exercise calculated waits; it did not execute real Celery retries.
+
+Added an opt-in synthetic failure task, production opt-in rejection and bounded
+retry policy. The regular notification task remains logging-only without retries
+or Ticket creation integration. Compose now selects prefork/concurrency 1 for
+Linux soft/hard time-limit support. Default task limits are 5/10 seconds; lab
+overrides are 2/4 seconds. No result backend or durable failure record was added.
+
+Local checks: 29 focused jobs tests passed; full non-integration suite 883 passed,
+303 deselected in 8.77 seconds. Ruff and formatting passed (166 files). Compose
+configuration and worker/application image build passed. No destructive DB tests
+were run; previous CI results belong to the previous commit, not these changes.
+
+### Real broker/worker observations
+
+A separately named, opt-in worker consumed a unique lab queue on the dedicated
+Compose broker. Scenarios ran sequentially with bounded evidence waits:
+
+| Scenario | Task ID | Observed result |
+| --- | --- | --- |
+| Eventual success | d085a843-edf0-4b4d-97d4-4be3ce0082ba | 3 attempts, 2 retries, succeeded |
+| Permanent failure | 96f2cee0-1bde-4836-b40d-493309ddfcd5 | 1 attempt, no retry, failed |
+| Retry exhaustion | ae9c377f-6c7c-4774-a419-9ef5de6e92c8 | 4 attempts, 3 retries, failed |
+| Soft timeout | 73a87d62-aa12-4cdd-afbb-542612e40b27 | 1 attempt, no retry, soft-limit failure |
+| Hard timeout | 8ea4e14f-0815-45ae-a8da-60205350ec72 | Soft warning then hard 4-second limit; no success log |
+| Replacement-child progress | df7e842f-ea3f-459c-8557-3bd8f8dde976 | New child completed the next task in 3 attempts |
+
+For the first success, retry countdowns were 0.152 and 1.777 seconds. Exhaustion
+used 0.818, 1.230 and 2.037 seconds; assertions checked counts/outcomes rather
+than exact jitter values. Hard-limit termination was followed by execution in
+ForkPoolWorker-2. This demonstrates replacement-child progress, not replay of
+the terminated task or recovery of its side effects.
+
+The lab worker and broker were stopped; containers and volumes were retained.
+No API, database or unrelated Redis service was started or modified. Product
+guide and concept notes describe repeat commands and limits. Final learner review,
+commit/push and remote checks for this slice remain pending.
+
+### Final learner review — 30 November
+
+The learner correctly explained that a hard timeout terminates the child without
+guaranteed cleanup, while a database commit or external effect may already have
+occurred. Repeating an ambiguously completed task can duplicate its effects;
+retry does not provide idempotency or roll back completed work.
+
+They also correctly separated broker connection waiting from task execution:
+the three-second connection bound does not impose a three-second task duration.
+The planned 25 November learning review is complete. Commit/push and remote
+checks remain pending; no merge or hosted deployment is claimed.
+
+### Publication and remote verification — 30 November
+
+Product commit `2b0a58db417b63968ca9d45559c4b675c4f30269` was pushed to
+`feature/week-20-celery-reliable-jobs`. All five exact-head workflows completed
+successfully:
+
+- [Backend CI](https://github.com/ozdemirr1/opsdesk/actions/runs/46385713909)
+- [Frontend CI](https://github.com/ozdemirr1/opsdesk/actions/runs/46385713802)
+- [Docker CI](https://github.com/ozdemirr1/opsdesk/actions/runs/46385714015)
+- [PostgreSQL CI](https://github.com/ozdemirr1/opsdesk/actions/runs/46385713833)
+- [Redis CI](https://github.com/ozdemirr1/opsdesk/actions/runs/46385713803)
+
+The planned 25 November technical and learner checkpoint is complete. This
+education publication records its closure. The real Celery worker experiment
+remains local evidence; no dedicated remote worker smoke job is claimed yet.
+No main merge, hosted deployment or resource deletion was performed. Durable
+simulation outcomes and idempotency remain the next planned 26 November slice.

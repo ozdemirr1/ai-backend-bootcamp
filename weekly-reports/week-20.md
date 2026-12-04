@@ -152,3 +152,66 @@ education publication records its closure. The real Celery worker experiment
 remains local evidence; no dedicated remote worker smoke job is claimed yet.
 No main merge, hosted deployment or resource deletion was performed. Durable
 simulation outcomes and idempotency remain the next planned 26 November slice.
+
+
+## 3 December — planned 26 November durable simulation
+
+The learner correctly distinguished logical event identity from Ticket identity
+and explained restart, process isolation and concurrency limits of an in-memory
+dictionary. This assessment is recorded without claiming unprovided terminal
+output for the small dictionary exercise.
+
+Product commit `68fdc2cb8ef9e8a7dc541b0bfd80155696794525` adds Alembic revision
+`a72026d00101`, persisted events with a tenant-consistent Ticket foreign key, and
+one completed simulation row per event. The task takes only an event UUID. A
+transactional PostgreSQL conflict-safe insert arbitrates simultaneous duplicate
+processing. Unknown events/invalid UUIDs fail; rollback leaves no result. Engines
+are created/disposed inside task processes, and DB errors are sanitized.
+
+Compose worker now joins the private data network and waits for migration success
+as well as broker health. It uses the existing application role, not migration
+credentials; a dedicated worker-only Compose role is not claimed. No Ticket
+creation hook, dispatcher, external email or automatic publication was added.
+
+### Local evidence
+
+- Ruff/format, Compose configuration and shared Docker build passed.
+- Non-integration regression: 891 passed, 310 integration cases deselected.
+- Guarded isolated PostgreSQL schema suite: five passed; no Alembic drift.
+- Guarded isolated PostgreSQL data suite: 295 passed, ten Redis cases intentionally
+  skipped. Seven new durable-result cases all executed, including eight simultaneous
+  calls producing exactly one new result and seven duplicate outcomes.
+- Independent events and organizations, sequential replay, unchanged completion
+  timestamp, rollback/retry, unknown event, cross-tenant relationship rejection,
+  duplicate event identity and duplicate/orphan results were checked.
+- Real Linux prefork worker with two children and an isolated Redis processed eight
+  messages, then was stopped/restarted and received a ninth message with a new task
+  ID. One durable result and eight duplicate logs remained. The isolated runtime
+  role had only required SELECT/INSERT privileges, without schema ownership.
+
+Real-worker event: `f207fff9-672b-4790-b378-f15ff596217a`.
+First task: `ab8e4764-d1a0-4805-bda6-710ea8a34df5`.
+Post-restart task: `b0cc4115-939f-4c3c-b0a6-b91e1f398bab`.
+The local real-worker evidence is separate from existing remote CI; dedicated
+worker CI remains planned 29 November. Test targets were only fresh isolated
+`opsdesk_product_test` databases. Containers were stopped and retained; no existing
+development/hosted data was changed or resources deleted.
+
+### Publication and remote verification — 4 December
+
+The implementation was published as `68fdc2c`; a subsequent documentation-only
+commit `fe45b26ffbee172fcbb6f6548776c782ffaf7b20` separates the current source/test
+schema from historical hosted evidence. All five workflows passed at that final
+head, verified after the interrupted session resumed:
+
+- [Backend CI](https://github.com/ozdemirr1/opsdesk/actions/runs/47172686875)
+- [Frontend CI](https://github.com/ozdemirr1/opsdesk/actions/runs/47172687061)
+- [Docker CI](https://github.com/ozdemirr1/opsdesk/actions/runs/47172687158)
+- [PostgreSQL CI](https://github.com/ozdemirr1/opsdesk/actions/runs/47172687011)
+- [Redis CI](https://github.com/ozdemirr1/opsdesk/actions/runs/47172687012)
+
+The planned 26 November technical and learner checkpoint is complete. This
+education publication records closure on 4 December while preserving the original
+roadmap dates. The next slice remains planned 27 November: Ticket/event atomic
+creation and the commit/publish gap. No main merge or deployment occurred; Month 5
+and the remaining Week 20 acceptance gates are not yet closed.

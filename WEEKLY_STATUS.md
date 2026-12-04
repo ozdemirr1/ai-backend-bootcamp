@@ -1,6 +1,18 @@
 # Weekly Status
 
-## Current checkpoint — 30 November 2026: planned 25 November work closed
+## Current checkpoint — 4 December 2026: planned 26 November work closed
+
+Durable notification events and one committed simulation outcome per event are
+implemented in OpsDesk `68fdc2c`; documentation head is `fe45b26`.
+Learner identity/restart assessment passed.
+Local evidence: 891 non-integration tests, five schema tests, 295 PostgreSQL tests,
+Docker build and real-worker duplicate processing across restart. Ten Redis-only
+tests were skipped in the DB suite. All five exact-head remote CI workflows passed
+at `fe45b26`; verified on 4 December after resuming the interrupted session.
+Ticket/outbox integration remains the planned 27 November slice; no hosted release
+or exactly-once external email is claimed. See the [Week 20 report](weekly-reports/week-20.md).
+
+## Previous checkpoint — 30 November 2026: planned 25 November work closed
 
 Learner retry/backoff/jitter exercise and explanation passed. OpsDesk now includes
 an opt-in, production-blocked failure lab and a prefork worker with time limits.

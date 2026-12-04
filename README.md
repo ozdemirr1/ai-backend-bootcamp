@@ -6,17 +6,21 @@ This repository contains plans, learning notes, exercises and evidence;
 the real product code lives in [OpsDesk](https://github.com/ozdemirr1/opsdesk).
 Production AI is the direction of the roadmap, not a claim of current readiness.
 
-## Current focus — Week 20 preparation, 28 November 2026
+## Current focus — Week 20 durable background work, 4 December 2026
 
 The [approved Month 05 plan](monthly-plans/month-05.md) defines Docker/Compose,
 Redis cache/rate limiting, Celery retry/idempotency and expanded CI with basic
 Linux/logging. Weekly plans: [17](weekly-reports/week-17-plan.md),
 [18](weekly-reports/week-18-plan.md), [19](weekly-reports/week-19-plan.md),
 [20](weekly-reports/week-20-plan.md). Week 19 product and learning PRs have merged;
-Week 20's first Celery/Compose simulation was verified locally on 29 November.
-The original 24 November learner review is complete; later reliability work has
-not started. GitHub Actions fundamentals, incremental examples and
-independent failure diagnosis are included; existing test counts do not replace learning. Existing frontend behavior stays; no new React/AI/Kubernetes scope.
+Week 20 has reached the planned 26 November slice: a separate broker/worker,
+bounded retry/time-limit labs and durable event-based notification simulation.
+Duplicate/concurrent processing and worker restart were verified locally; all five
+CI workflows passed at the final product head. The planned 26 November checkpoint
+is closed. Ticket creation/outbox integration remains planned 27 November; Month 5
+is not closed. GitHub Actions fundamentals, incremental examples and independent
+failure diagnosis remain part of the learning process; passing tests do not replace
+learner understanding. Existing frontend behavior stays; no new React/AI/Kubernetes scope.
 
 Month 05 started on **4 November 2026**; original planned closure is 30 November.
 The planned 23 November checkpoint completed on 28 November, a five-day calendar

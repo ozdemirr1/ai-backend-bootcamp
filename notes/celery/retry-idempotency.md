@@ -80,3 +80,29 @@ committed or external side effects. Retrying after an ambiguous outcome can
 duplicate effects without durable idempotency. They also distinguished the
 broker connection timeout from task soft/hard execution limits: connecting within
 three seconds says nothing about the duration of the subsequent task.
+
+
+## 3 December — planned 26 November durable idempotency
+
+Idempotency means repeating the same logical operation does not create another
+logical result. An event ID identifies the work; a Celery task ID identifies its
+message/execution lineage. A fresh publication may have a different task ID while
+retaining the original event ID. A Celery retry normally retains its task ID.
+
+The learner correctly explained why Ticket ID alone is too broad: several valid
+notification events can concern the same Ticket. They also explained why a Python
+dictionary is insufficient: process restart loses memory, separate workers do not
+share it, and check-then-write is not an atomic concurrent operation.
+
+OpsDesk now stores the event's organization and Ticket in PostgreSQL, guarded by
+a composite foreign key. The worker accepts only the event UUID and reads that
+persisted relationship. A primary key on the result's event ID plus PostgreSQL
+`ON CONFLICT DO NOTHING` prevents concurrent duplicate outcomes. The result row
+is itself the simulated effect, committed in one transaction. Rollback leaves no
+completion row. Distinct events for the same Ticket remain independent.
+
+Logging occurs after commit, so a process can commit and stop before logging.
+Replaying the event then reports a duplicate. This is one durable simulated
+outcome, not exactly one log, real email or HTTP Ticket creation. The producer
+must retain event identity across replay; generating a new event ID defeats the
+logical deduplication contract. Ticket/outbox integration remains planned 27 November.

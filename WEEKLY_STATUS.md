@@ -1,6 +1,109 @@
 # Weekly Status
 
-## Current checkpoint — 28 November 2026: planned 23 November acceptance review
+## Current checkpoint — Month 5 closed, 4 December 2026
+
+Furkan completed the independent architecture and failure-diagnosis review.
+The [monthly report](monthly-reports/month-05.md) records the verified
+development environment, CI evidence and outstanding hosting work.
+
+## Previous checkpoint — planned 30 November technical acceptance
+
+The published OpsDesk image source was rebuilt and started in a fresh Compose
+project. The worker completed one event and its result survived restart. A failed
+migration blocked both API and worker startup. Independent learner review and PR
+closure remain open. See the [Month 5 evidence and handoff](monthly-reports/month-05.md).
+
+## Previous checkpoint — 4 December 2026: planned 29 November work closed
+
+The full local Compose trace and the dedicated Worker CI run both completed.
+The downloaded artifact records one durable result for a consumed event and a
+completion timeout for an event on a queue without a worker. All six OpsDesk
+workflows passed at `46a785d`. The learner explained how to verify completion
+and where to start diagnosing a timeout. Month 5 acceptance is next.
+See the [Week 20 report](weekly-reports/week-20.md).
+
+## Previous checkpoint — 4 December 2026: planned 28 November work closed
+
+Bounded dispatch, expiring/token-fenced claims and explicit replay are implemented.
+Local evidence: 911 non-integration tests, six schema tests and 314 PostgreSQL
+tests (ten Redis-only skips), plus real broker-outage and publish/record-gap recovery
+across worker restart. The run used current source mounted into an existing image.
+Ruff/format and Compose validation passed. Learner review is complete. Product
+commit `4dfd628` is published and all five exact-head workflows passed, including
+the remote image build. Dedicated worker CI remains planned 29 November.
+See the [Week 20 report](weekly-reports/week-20.md).
+
+## Previous checkpoint — 4 December 2026: planned 27 November work closed
+
+Ticket creation now stages its notification event in the same database transaction.
+Local checks passed: 891 non-integration tests, five schema tests and 298 PostgreSQL
+tests; ten Redis cases were intentionally skipped in the DB suite. Event-write
+failure rolls back the new Ticket, and the request path does not publish to Redis.
+Learner end-of-day review is complete. Product commit `a4a0aa0` is published,
+and all five exact-head CI workflows passed. Dispatcher and recovery remain
+the next planned 28 November slice. See the [Week 20 report](weekly-reports/week-20.md).
+
+## Previous checkpoint — 4 December 2026: planned 26 November work closed
+
+Durable notification events and one committed simulation outcome per event are
+implemented in OpsDesk `68fdc2c`; documentation head is `fe45b26`.
+Learner identity/restart assessment passed.
+Local evidence: 891 non-integration tests, five schema tests, 295 PostgreSQL tests,
+Docker build and real-worker duplicate processing across restart. Ten Redis-only
+tests were skipped in the DB suite. All five exact-head remote CI workflows passed
+at `fe45b26`; verified on 4 December after resuming the interrupted session.
+Ticket/outbox integration remains the planned 27 November slice; no hosted release
+or exactly-once external email is claimed. See the [Week 20 report](weekly-reports/week-20.md).
+
+## Previous checkpoint — 30 November 2026: planned 25 November work closed
+
+Learner retry/backoff/jitter exercise and explanation passed. OpsDesk now includes
+an opt-in, production-blocked failure lab and a prefork worker with time limits.
+Real worker checks observed transient recovery, permanent failure, three-retry
+exhaustion, soft/hard timeout and successful work in a replacement child. Local
+regressions: 883 passed; Ruff, format and Docker build passed. No durable task
+outcome, idempotency or outbox is claimed. Final learner review is complete:
+hard termination does not undo side effects, and broker and task timeouts protect
+different stages. Product `2b0a58d` is published on the Week 20 branch and all five
+exact-head workflows passed. This documentation checkpoint records the learning
+closure; no main merge or hosted deployment occurred. Real worker integration
+remains local evidence, distinct from existing remote CI checks.
+See the [Week 20 report](weekly-reports/week-20.md).
+
+## Previous checkpoint — 29 November 2026: planned 24 November learning complete
+
+The learner completed the isolated Celery producer/broker/worker lab and explained
+why task ID creation does not prove execution. OpsDesk now has a manual simulation
+task plus separate Compose broker/worker services. Local checks: 13 focused tests,
+867 non-integration tests, Ruff/format, Docker build and a real queued-message
+worker smoke run passed. No DB or Ticket creation integration was introduced.
+
+See the [Week 20 report](weekly-reports/week-20.md) for evidence and limitations.
+Final learner review is complete, including broker-loss/replay and least-privilege
+boundaries. Remote CI is tracked separately from local evidence. Nothing was
+deleted; no live deployment or hosted Redis enablement occurred. Remaining Week 20
+reliability slices keep their original order.
+
+## Previous checkpoint — 28 November 2026: Week 20 plan prepared
+
+Week 19 product PR #53 merged as `2fbe552`; education PR #19 merged as `3c3051a`.
+All five product workflows passed at the merge commit. The next uncompleted
+learning slice is planned 24 November. Completing the 23 November checkpoint on
+28 November gives a five-calendar-day lag; it is not a measured effort deficit.
+
+The [Week 20 plan](weekly-reports/week-20-plan.md) is expanded in English on
+`feature/week-20-celery-reliable-jobs`, preserving the original 24–30 November
+sequence and Month 5 boundaries. All seven learning slices remain. At one slice
+per day beginning today, 4 December is an illustrative completion date, not an
+approved rebaseline. No Celery implementation, product branch or new deployment
+was introduced by preparing the plan. Hosted availability remains unresolved.
+
+The plan also maps the original background-job/email-simulation/AI-queue brief to
+bounded deliverables, includes Linux/networking review, and defines Month 5
+closure gates and evidence-dependent CV wording. AI implementation, real email,
+session redesign and a separate React container are not added to this scope.
+
+## Previous checkpoint — 28 November 2026: planned 23 November acceptance review
 
 Both Week 19 branches were synchronized with GitHub before documentation edits;
 each was seven commits ahead of its own main. Product `c0d08f0` passed Backend,

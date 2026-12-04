@@ -6,19 +6,17 @@ This repository contains plans, learning notes, exercises and evidence;
 the real product code lives in [OpsDesk](https://github.com/ozdemirr1/opsdesk).
 Production AI is the direction of the roadmap, not a claim of current readiness.
 
-## Current focus — Month 05 planning, 3 November 2026
+## Month 5 completed
 
-The [approved Month 05 plan](monthly-plans/month-05.md) defines Docker/Compose,
-Redis cache/rate limiting, Celery retry/idempotency and expanded CI with basic
-Linux/logging. Weekly plans: [17](weekly-reports/week-17-plan.md),
-[18](weekly-reports/week-18-plan.md), [19](weekly-reports/week-19-plan.md),
-[20](weekly-reports/week-20-plan.md). Planning is complete; implementation has not
-started. GitHub Actions fundamentals, incremental examples and
-independent failure diagnosis are included; existing test counts do not replace learning. Existing frontend behavior stays; no new React/AI/Kubernetes scope.
+Month 5 ran from 4 November to 4 December 2026. Its planned 30 November
+acceptance covered Docker packaging, Compose startup and persistence, scoped
+Redis caching, authentication rate limits and durable Celery notifications.
+Furkan completed the architecture review after verifying the worker trace
+and diagnosing startup and delivery failures.
 
-Month 05 starts on **4 November 2026**; planned closure is 30 November.
-Continue in a new month-scoped conversation using the
-[Month 05 handoff](monthly-plans/month-05-handoff.md).
+- [Month 5 report and operational follow-up](monthly-reports/month-05.md)
+- [Week 20 evidence](weekly-reports/week-20.md)
+- [Month 5 plan](monthly-plans/month-05.md)
 
 ## Month 04 checkpoint — 2 November 2026
 

@@ -280,3 +280,80 @@ The planned 27 November technical and learner checkpoint is complete. This
 education publication records closure. No main merge, hosted deployment or
 resource deletion occurred. The next slice remains planned 28 November: bounded
 dispatch, publication/recording gaps and recovery. Month 5 is not yet closed.
+
+
+## 4 December — planned 28 November bounded dispatcher
+
+The learner's in-memory example passed: outage retained the event; publish followed
+by a simulated crash left pending work; redispatch created two messages, and the
+simulated worker retained one logical result. Questions remain deferred until the
+end-of-day review, as requested.
+
+Revision b82026d00102 adds dispatch state, attempts/total attempts, replay count,
+due time, claim token/lease, publication time and constrained safe error codes.
+Existing event/result records survive migration. Short SKIP LOCKED claims commit
+before broker IO. Each claimed event uses a thirty-second lease, up to three
+attempts per cycle and five/ten-second retry spacing. A run handles at most ten
+candidates. Stale tokens cannot overwrite new claims. Expired final claims and
+permanent publication failures remain visible as failed.
+
+The CLI can list failed events, inspect individual state/completion, and explicitly
+reprepare incomplete failed/published events with matching replay counts. Replay
+keeps event identity and cumulative attempts. Completion is derived separately
+from the durable result, not publication. The command is one-shot; no scheduled
+daemon or automatic API publication was introduced. Runtime UPDATE grants cover
+only dispatch lifecycle columns, not event identity/tenant/Ticket keys.
+
+### Local evidence
+
+- Non-integration: 911 passed, 330 integration cases deselected.
+- Schema: six passed; existing event/result predecessor-cycle preservation passed;
+  Alembic reported no drift.
+- PostgreSQL: 314 passed, ten Redis-only cases intentionally skipped.
+- Ruff/format and Compose configuration validation passed.
+- Real isolated Redis/Celery outage failed in 1.95 seconds with retained intent.
+  After recovery, published was observed while completion was still false.
+- A producer exited after actual broker acceptance before recording publication.
+  Worker restart and real thirty-second lease expiration were followed by
+  redispatch: another message, no extra durable result. Completed replay failed.
+
+Recovery event: c0bb4f09-7755-4b1d-981f-dada9847984d.
+Publish/record-gap event: 74b6a538-e98b-4532-a4c1-0bd2eba013ba.
+The worker test used an existing image with current source mounted read-only, not
+a newly rebuilt image. Existing Docker/DB targets were preserved; disposable test
+containers were stopped and retained. No development or hosted data was changed.
+
+See [dispatcher/recovery notes](../notes/celery/dispatcher-recovery.md) and the
+product guide for explicit command/permission boundaries. Learner review is now
+complete; publication and exact-head remote CI are the remaining closure steps.
+Month 5 is not yet closed.
+
+
+### Learner review — planned 28 November
+
+The learner correctly explained that claim-token checks prevent an old dispatcher
+from overwriting a replacement claim. They distinguished publication from
+completion: a published task may still be queued or executing. They also explained
+that explicit replay must retain event identity so the durable unique result can
+deduplicate it; a fresh event ID would represent new work and could create a
+second result. The review is complete. Token fencing protects database updates,
+not an already delayed external send; worker idempotency remains necessary.
+
+
+### Publication and remote verification — planned 28 November closure
+
+OpsDesk commit `4dfd62850b71ebb1bbffb3580e4cad6381100f65` was published on the
+Week 20 branch. All five exact-head workflows completed successfully:
+
+- [Backend CI](https://github.com/ozdemirr1/opsdesk/actions/runs/47322124028)
+- [Frontend CI](https://github.com/ozdemirr1/opsdesk/actions/runs/47322123813)
+- [Docker CI](https://github.com/ozdemirr1/opsdesk/actions/runs/47322123906)
+- [PostgreSQL CI](https://github.com/ozdemirr1/opsdesk/actions/runs/47322123878)
+- [Redis CI](https://github.com/ozdemirr1/opsdesk/actions/runs/47322123818)
+
+The remote Docker job also verified image construction from the published source;
+it does not replace the separate local real-worker recovery evidence. The planned
+28 November technical and learner checkpoint is complete on 4 December. This
+education publication records closure. No main merge, hosted deployment or resource
+deletion occurred. Dedicated real-worker CI remains planned 29 November; Month 5
+acceptance and handoff remain open.

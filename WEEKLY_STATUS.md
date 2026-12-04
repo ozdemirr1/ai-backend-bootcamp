@@ -1,6 +1,17 @@
 # Weekly Status
 
-## Current checkpoint — 4 December 2026: planned 27 November work closed
+## Current checkpoint — 4 December 2026: planned 28 November work closed
+
+Bounded dispatch, expiring/token-fenced claims and explicit replay are implemented.
+Local evidence: 911 non-integration tests, six schema tests and 314 PostgreSQL
+tests (ten Redis-only skips), plus real broker-outage and publish/record-gap recovery
+across worker restart. The run used current source mounted into an existing image.
+Ruff/format and Compose validation passed. Learner review is complete. Product
+commit `4dfd628` is published and all five exact-head workflows passed, including
+the remote image build. Dedicated worker CI remains planned 29 November.
+See the [Week 20 report](weekly-reports/week-20.md).
+
+## Previous checkpoint — 4 December 2026: planned 27 November work closed
 
 Ticket creation now stages its notification event in the same database transaction.
 Local checks passed: 891 non-integration tests, five schema tests and 298 PostgreSQL

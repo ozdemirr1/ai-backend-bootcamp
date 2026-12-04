@@ -13,13 +13,11 @@ Redis cache/rate limiting, Celery retry/idempotency and expanded CI with basic
 Linux/logging. Weekly plans: [17](weekly-reports/week-17-plan.md),
 [18](weekly-reports/week-18-plan.md), [19](weekly-reports/week-19-plan.md),
 [20](weekly-reports/week-20-plan.md). Week 19 product and learning PRs have merged;
-Week 20 has completed the planned 28 November slice: atomic Ticket/event creation
-now feeds an explicit bounded dispatcher with expiring claims and inspected replay.
-Broker-outage and publish/record-gap recovery were verified with a real worker.
-Learner review is complete, and all five CI workflows passed at product commit
-`4dfd628`. Dedicated real-worker CI remains planned 29 November; Month 5 is not closed. GitHub Actions fundamentals, incremental examples and independent
-failure diagnosis remain part of the learning process; passing tests do not replace
-learner understanding. Existing frontend behavior stays; no new React/AI/Kubernetes scope.
+Week 20 has completed the planned 29 November work. Worker CI follows a Ticket
+notification from the API through Redis to a separate Celery worker and verifies
+one committed PostgreSQL result. A second queue exercises the missing-worker
+timeout. All six workflows passed at OpsDesk commit `46a785d`. The next
+checkpoint is the planned 30 November Month 5 acceptance and handoff.
 
 Month 05 started on **4 November 2026**; original planned closure is 30 November.
 The planned 23 November checkpoint completed on 28 November, a five-day calendar

@@ -357,3 +357,53 @@ it does not replace the separate local real-worker recovery evidence. The planne
 education publication records closure. No main merge, hosted deployment or resource
 deletion occurred. Dedicated real-worker CI remains planned 29 November; Month 5
 acceptance and handoff remain open.
+
+## Planned 29 November — local Compose and trace exercise
+
+At product commit `4dfd628`, a fresh isolated Compose project started with
+separate database and broker volumes. With 2.2 GiB free on the host, this
+exercise reused the local application image and mounted the current source and
+migrations read-only. PostgreSQL became healthy, the migration exited
+successfully at revision `b82026d00102`, the broker returned PONG, and the API
+readiness endpoint returned ready.
+
+A synthetic HTTP Ticket creation returned 201. Its response header matched the
+API log request ID `11e37504-837c-403b-836d-c596042bf291`. The response's
+Ticket ID (1) and organization identified pending event
+`5d611367-0c83-4474-9efb-184c6b7e5d9d`. An explicit one-event dispatcher run
+published it. The worker logged that event with task ID
+`48a018e8-bc9e-4f29-b0fe-a64074791673`, and PostgreSQL contained exactly one
+result for the event. The exercise linked the HTTP response to the outbox
+through the Ticket.
+
+### Dedicated Worker CI and downloaded diagnostics
+
+Product commit `46a785d` added a push/PR workflow. The [Worker CI run](https://github.com/ozdemirr1/opsdesk/actions/runs/47324264606)
+passed in 40 seconds. An in-process HTTP client used the normal Ticket route,
+the dispatcher published through Redis, and a separate Celery prefork worker
+committed one result in the guarded PostgreSQL test database.
+
+The downloaded seven-day `worker-smoke-report` artifact contained the job step
+outcomes, last workflow stage and two JSON reports. The successful report
+linked event `af509e6c-d946-4587-8913-0e8e5ab6a1ba` to worker task
+`9102535d-02c6-4181-9964-0ec90d8d78c4` and one result. A separate Ticket
+on a queue without a worker produced zero results and a failing probe with
+`stage=await_worker_result` and `error=completion_timeout`. The job checked
+that expected failure explicitly. Upload runs with `always()` and uses a fixed
+list of report files.
+
+### Learner review and closure
+
+Furkan matched the worker log's event ID to the report and verified that
+PostgreSQL contained exactly one result for that event. For a completion
+timeout, he would first check that the Celery worker is running and consumes
+the same Redis queue to which the dispatcher published the message.
+
+All six workflows passed at OpsDesk commit `46a785d`:
+[Worker](https://github.com/ozdemirr1/opsdesk/actions/runs/47324264606),
+[Backend](https://github.com/ozdemirr1/opsdesk/actions/runs/47324264324),
+[Frontend](https://github.com/ozdemirr1/opsdesk/actions/runs/47324264714),
+[Docker](https://github.com/ozdemirr1/opsdesk/actions/runs/47324264212),
+[PostgreSQL](https://github.com/ozdemirr1/opsdesk/actions/runs/47324264168)
+and [Redis](https://github.com/ozdemirr1/opsdesk/actions/runs/47324264379).
+The planned 29 November checkpoint closed on 4 December 2026.

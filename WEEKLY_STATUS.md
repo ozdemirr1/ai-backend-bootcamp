@@ -1,6 +1,15 @@
 # Weekly Status
 
-## Current checkpoint — 4 December 2026: planned 28 November work closed
+## Current checkpoint — 4 December 2026: planned 29 November work closed
+
+The full local Compose trace and the dedicated Worker CI run both completed.
+The downloaded artifact records one durable result for a consumed event and a
+completion timeout for an event on a queue without a worker. All six OpsDesk
+workflows passed at `46a785d`. The learner explained how to verify completion
+and where to start diagnosing a timeout. Month 5 acceptance is next.
+See the [Week 20 report](weekly-reports/week-20.md).
+
+## Previous checkpoint — 4 December 2026: planned 28 November work closed
 
 Bounded dispatch, expiring/token-fenced claims and explicit replay are implemented.
 Local evidence: 911 non-integration tests, six schema tests and 314 PostgreSQL

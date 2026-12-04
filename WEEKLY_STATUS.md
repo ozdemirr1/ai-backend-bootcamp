@@ -1,6 +1,16 @@
 # Weekly Status
 
-## Current checkpoint — 4 December 2026: planned 26 November work closed
+## Current checkpoint — 4 December 2026: planned 27 November work closed
+
+Ticket creation now stages its notification event in the same database transaction.
+Local checks passed: 891 non-integration tests, five schema tests and 298 PostgreSQL
+tests; ten Redis cases were intentionally skipped in the DB suite. Event-write
+failure rolls back the new Ticket, and the request path does not publish to Redis.
+Learner end-of-day review is complete. Product commit `a4a0aa0` is published,
+and all five exact-head CI workflows passed. Dispatcher and recovery remain
+the next planned 28 November slice. See the [Week 20 report](weekly-reports/week-20.md).
+
+## Previous checkpoint — 4 December 2026: planned 26 November work closed
 
 Durable notification events and one committed simulation outcome per event are
 implemented in OpsDesk `68fdc2c`; documentation head is `fe45b26`.

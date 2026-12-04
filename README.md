@@ -13,12 +13,11 @@ Redis cache/rate limiting, Celery retry/idempotency and expanded CI with basic
 Linux/logging. Weekly plans: [17](weekly-reports/week-17-plan.md),
 [18](weekly-reports/week-18-plan.md), [19](weekly-reports/week-19-plan.md),
 [20](weekly-reports/week-20-plan.md). Week 19 product and learning PRs have merged;
-Week 20 has reached the planned 26 November slice: a separate broker/worker,
-bounded retry/time-limit labs and durable event-based notification simulation.
-Duplicate/concurrent processing and worker restart were verified locally; all five
-CI workflows passed at the final product head. The planned 26 November checkpoint
-is closed. Ticket creation/outbox integration remains planned 27 November; Month 5
-is not closed. GitHub Actions fundamentals, incremental examples and independent
+Week 20 has completed the planned 27 November slice: Ticket creation and its
+notification event now commit together, building on the separate broker/worker,
+bounded retry/time-limit labs and durable event-based simulation. Learner review
+is complete, and all five CI workflows passed at product commit `a4a0aa0`.
+Bounded dispatch and recovery remain planned 28 November; Month 5 is not closed. GitHub Actions fundamentals, incremental examples and independent
 failure diagnosis remain part of the learning process; passing tests do not replace
 learner understanding. Existing frontend behavior stays; no new React/AI/Kubernetes scope.
 

@@ -215,3 +215,68 @@ education publication records closure on 4 December while preserving the origina
 roadmap dates. The next slice remains planned 27 November: Ticket/event atomic
 creation and the commit/publish gap. No main merge or deployment occurred; Month 5
 and the remaining Week 20 acceptance gates are not yet closed.
+
+
+## 4 December — planned 27 November atomic Ticket/event creation
+
+Starting state: clean Week 20 product branch at `fe45b26`, five successful CI
+workflows, Docker server responding and Compose configuration valid. The learner
+reported 5.4 GiB free disk space and ran the two in-memory failure/outbox examples.
+Both passed; final outbox example state was one Ticket, one event and no messages.
+Assessment questions were deferred to the end of the day at the learner's request.
+
+OpsDesk's repository now stages the Ticket and notification event in the same
+Session. Both flushes occur before the service-owned commit. IDs and organization
+come from trusted creation context/persisted Ticket data. The HTTP response stays
+unchanged. No broker call occurs in this path and no new migration is required.
+The reviewed Compose runtime permission now permits INSERT on notification_events.
+A future hosted rollout must apply and verify schema/runtime grants separately.
+
+Local verification: 891 non-integration tests; five schema tests; 298 PostgreSQL
+data tests with ten Redis-only cases skipped; Ruff/format passed and Alembic found
+no schema drift. A forced event primary-key collision caused a real PostgreSQL
+failure after Ticket flush: the new Ticket rolled back while prior work remained.
+Commit failure, authorization and invalid-input cases left no event. Successful
+creation produced one matching event; two separate POSTs still produced two
+Tickets/events. Processing one event twice left one result and the other event
+untouched. No dispatcher, publication marker, HTTP idempotency or email is claimed.
+
+Tests used a fresh isolated opsdesk_product_test database, stopped and retained
+after verification. No development/hosted records or unrelated resources changed.
+See [commit/publish notes](../notes/celery/commit-publish-gap.md) for the learning
+boundary. Learner review is complete; commit/push and exact-head CI verification
+are the remaining closure steps.
+
+
+### Learner review — 4 December, planned 27 November
+
+The learner correctly explained that a committed outbox event records durable
+work intent rather than publication or completion; a dispatcher will send it
+later. They explained why failure to persist that intent rolls back the Ticket
+in the same transaction, avoiding committed Tickets with missing notification
+work. They also distinguished two HTTP requests, which currently create two
+Tickets and two event IDs, from replay of one existing event.
+
+Clarifications recorded: idempotency does not prevent task execution from being
+repeated; it prevents a second durable result for the same event. The current
+schema has no separate pending field; pending is the conceptual awaiting-dispatch
+state in this slice. Durable event persistence alone generally does not establish
+whether a message has already been published. The dispatcher lifecycle will make
+those distinctions explicit in the next slice.
+
+
+### Publication and remote verification — 4 December
+
+OpsDesk commit `a4a0aa01fba3728cc50f7109fff678e6fd9c46e0` was pushed to the
+Week 20 branch. All five exact-head workflows completed successfully:
+
+- [Backend CI](https://github.com/ozdemirr1/opsdesk/actions/runs/47312906645)
+- [Frontend CI](https://github.com/ozdemirr1/opsdesk/actions/runs/47312906504)
+- [Docker CI](https://github.com/ozdemirr1/opsdesk/actions/runs/47312906432)
+- [PostgreSQL CI](https://github.com/ozdemirr1/opsdesk/actions/runs/47312906498)
+- [Redis CI](https://github.com/ozdemirr1/opsdesk/actions/runs/47312906483)
+
+The planned 27 November technical and learner checkpoint is complete. This
+education publication records closure. No main merge, hosted deployment or
+resource deletion occurred. The next slice remains planned 28 November: bounded
+dispatch, publication/recording gaps and recovery. Month 5 is not yet closed.

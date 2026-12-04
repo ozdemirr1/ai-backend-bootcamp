@@ -1,6 +1,19 @@
 # Weekly Status
 
-## Current checkpoint — 4 December 2026: planned 29 November work closed
+## Current checkpoint — Month 5 closed, 4 December 2026
+
+Furkan completed the independent architecture and failure-diagnosis review.
+The [monthly report](monthly-reports/month-05.md) records the verified
+development environment, CI evidence and outstanding hosting work.
+
+## Previous checkpoint — planned 30 November technical acceptance
+
+The published OpsDesk image source was rebuilt and started in a fresh Compose
+project. The worker completed one event and its result survived restart. A failed
+migration blocked both API and worker startup. Independent learner review and PR
+closure remain open. See the [Month 5 evidence and handoff](monthly-reports/month-05.md).
+
+## Previous checkpoint — 4 December 2026: planned 29 November work closed
 
 The full local Compose trace and the dedicated Worker CI run both completed.
 The downloaded artifact records one durable result for a consumed event and a

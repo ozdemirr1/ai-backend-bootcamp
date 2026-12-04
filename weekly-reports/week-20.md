@@ -407,3 +407,46 @@ All six workflows passed at OpsDesk commit `46a785d`:
 [PostgreSQL](https://github.com/ozdemirr1/opsdesk/actions/runs/47324264168)
 and [Redis](https://github.com/ozdemirr1/opsdesk/actions/runs/47324264379).
 The planned 29 November checkpoint closed on 4 December 2026.
+
+## Planned 30 November — first three acceptance checks
+
+At OpsDesk commit `46a785d`, the learner confirmed that all six CI workflows
+passed and checked both reports in the downloaded worker artifact. Delivery
+produced one result, and the queue without a worker timed out with zero results.
+
+After restarting the existing isolated Compose stack, the migration exited 0,
+the broker answered PONG, and Ticket 1 retained one durable result for event
+`5d611367-0c83-4474-9efb-184c6b7e5d9d`. The first readiness request received
+an empty reply immediately after API startup. A subsequent request to the same
+local binding returned HTTP 200 and `{"status":"ready"}`. This check reused
+existing containers and volumes. Rebuilding and starting the documented stack
+from the published source remains a separate acceptance item.
+
+### Published-source rebuild, persistence and failed startup
+
+On 4 December the acceptance exercise built the application image from a Git
+archive of OpsDesk commit `46a785d` with the repository Dockerfile and lockfiles.
+The Compose overrides assigned a distinct image tag and a free loopback HTTP
+port. The project started with fresh PostgreSQL and broker volumes and ran the
+packaged source and migrations. Migration reached `b82026d00102`. The API
+served the React entry page and returned ready after querying PostgreSQL.
+
+Ticket 1 returned HTTP 201 (request `f24bf8d6-e841-43af-896b-f07623d7183c`).
+The one-shot dispatcher published event `aa97e153-bcf4-4bce-8ffc-2597140123be`.
+Worker task `098fdbd5-0e5d-41a7-9975-072ea5b16732` logged that event and the
+database held one simulation result. After a full Compose stop/start, the API
+served the React page, readiness succeeded, the broker replied PONG, and the
+same event still had one result.
+
+A second isolated project used an incorrect migration password. Compose startup
+failed, the migration exited 1, and the API and worker stayed in the created
+state. Both acceptance projects were stopped with their volumes retained.
+In the final review, Furkan traced the 201 response to the joint commit of the
+Ticket and event. He explained how a dispatcher crash after publication allows
+redelivery and how uniqueness of the result's event ID prevents a second
+durable outcome. He chose migration logs for blocked API/worker startup and
+worker health and queue subscription for a published event awaiting completion.
+
+Week 20 and Month 5 acceptance closed on 4 December 2026.
+See the [monthly report](../monthly-reports/month-05.md) and
+[OpsDesk Week 20 PR](https://github.com/ozdemirr1/opsdesk/pull/54).

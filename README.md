@@ -6,24 +6,17 @@ This repository contains plans, learning notes, exercises and evidence;
 the real product code lives in [OpsDesk](https://github.com/ozdemirr1/opsdesk).
 Production AI is the direction of the roadmap, not a claim of current readiness.
 
-## Current focus — Week 20 durable background work, 4 December 2026
+## Month 5 completed
 
-The [approved Month 05 plan](monthly-plans/month-05.md) defines Docker/Compose,
-Redis cache/rate limiting, Celery retry/idempotency and expanded CI with basic
-Linux/logging. Weekly plans: [17](weekly-reports/week-17-plan.md),
-[18](weekly-reports/week-18-plan.md), [19](weekly-reports/week-19-plan.md),
-[20](weekly-reports/week-20-plan.md). Week 19 product and learning PRs have merged;
-Week 20 has completed the planned 29 November work. Worker CI follows a Ticket
-notification from the API through Redis to a separate Celery worker and verifies
-one committed PostgreSQL result. A second queue exercises the missing-worker
-timeout. All six workflows passed at OpsDesk commit `46a785d`. The next
-checkpoint is the planned 30 November Month 5 acceptance and handoff.
+Month 5 ran from 4 November to 4 December 2026. Its planned 30 November
+acceptance covered Docker packaging, Compose startup and persistence, scoped
+Redis caching, authentication rate limits and durable Celery notifications.
+Furkan completed the architecture review after verifying the worker trace
+and diagnosing startup and delivery failures.
 
-Month 05 started on **4 November 2026**; original planned closure is 30 November.
-The planned 23 November checkpoint completed on 28 November, a five-day calendar
-lag. Keep the original topic order; reassess capacity rather than skipping gates.
-Continue in a new month-scoped conversation using the
-[Month 05 handoff](monthly-plans/month-05-handoff.md).
+- [Month 5 report and operational follow-up](monthly-reports/month-05.md)
+- [Week 20 evidence](weekly-reports/week-20.md)
+- [Month 5 plan](monthly-plans/month-05.md)
 
 ## Month 04 checkpoint — 2 November 2026
 

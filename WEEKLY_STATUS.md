@@ -2,8 +2,8 @@
 
 ## Current checkpoint — Month 6 plan prepared, 6 December 2026
 
-The [Month 6 plan](monthly-plans/month-06.en.md) sets out Weeks 21–24 for
-OpsDesk AI assistance. The proposed first session is [Week 21, day 1](weekly-reports/week-21-plan.en.md).
+The [Month 6 plan](monthly-plans/month-06.md) sets out Weeks 21–24 for
+OpsDesk AI assistance. The proposed first session is [Week 21, day 1](weekly-reports/week-21-plan.md).
 Implementation, learner exercises and model evaluation are pending.
 
 ## Previous checkpoint — Month 5 closed, 4 December 2026

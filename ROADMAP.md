@@ -122,7 +122,7 @@ fundamentals are taught fully; small examples, failure diagnosis and independent
 explanation precede completion claims.
 
 ### Month 6
-The [Month 6 learning plan](monthly-plans/month-06.en.md) uses the OpenAI Python SDK
+The [Month 6 learning plan](monthly-plans/month-06.md) uses the OpenAI Python SDK
 and Responses API for Ticket summaries, category and priority suggestions.
 Weeks 21–24 connect validated output to Celery, scoped read-only tools and staff
 review. Versioned evaluation starts with the first feature and grows to 60

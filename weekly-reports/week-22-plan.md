@@ -1,17 +1,17 @@
-# Hafta 22 · Model çıktısından incelenebilir öneriye
+# Week 22 · Turning model output into a suggestion staff can review
 
-[English](week-22-plan.en.md) · [Ay 6 planı](../monthly-plans/month-06.md) · Önerilen dönem 14–20 Aralık 2026
+[Month 6 plan](../monthly-plans/month-06.md) · Proposed dates 14–20 December 2026
 
-**Haftanın çıktısı:** İzinli alanlarla doğrulanan ve doğru organizasyonun talebine bağlı olarak saklanan bir öneri. Küçük örnekte iki cevap karşılaştır: biri geçersiz bir öncelik döndürsün, diğeri biçimsel olarak geçerli ama kaynakta dayanağı olmayan `urgent` önersin. İlkini şema testi, ikincisini etiketli vaka yakalamalı.
+**Weekly outcome.** Validate a suggestion against the allowed fields and store it against the ticket in the correct organization. Compare two responses. One contains an invalid priority. The other returns a valid `urgent` value with no supporting evidence in the ticket. A schema test should catch the first problem and a labeled case should expose the second.
 
-| Gün | Çalışma ve elde edilecek çıktı | Gün sonu sorusu |
+| Day | Work and expected output | End-of-day question |
 | --- | --- | --- |
-| Pzt | Özet, kategori, öncelik, kısa gerekçe ve insan incelemesi alanlarını tanımla. Ürün önceliklerini yeniden kullan. İlk kategori listesini ve belirsiz taleplerin nasıl etiketleneceğini örneklerle kaydet. | Modelin ürettiği bir güven yüzdesi hangi kararı tek başına veremez? |
-| Sal | Pydantic şemasını Responses Structured Outputs ile bağla. Bilinmeyen alan, uzun metin ve geçersiz enum için test yaz. | Şema geçerken hangi içerik hatası kalabilir? |
-| Çar | Model reddi, eksik yanıt, token sınırında kesilme ve doğrulama hatasını ayrı işle. Kullanıcıya yeniden deneme veya elle inceleme yolu göster. | Hangi yanıt PostgreSQL’e başarılı öneri olarak yazılabilir? |
-| Per | Öneri tablosunu ve Alembic migration’ını tasarla. Talep ile organizasyonun aynı kapsama ait olmasını DB ilişkisinde de doğrula. Model, prompt sürümü, kullanım, süre ve inceleme alanlarını tanımla. | Başka bir organizasyonun talebi yanlışlıkla eşlenirse hangi katmanlar reddeder? |
-| Cum | Senkron repository ve servisle bekleyen öneriyi kaydet ve kapsamlı sorguyla oku. Başarısız yazımda rollback, başka organizasyondan okuma ve asıl talebin değişmeden kalması için test yaz. | Öneri beklerken talebin mevcut önceliği neden korunur? |
-| Cmt | Etiketli vakaları genişlet. İki prompt sürümünü aynı örneklerde karşılaştır. Son kontrol için ayırdığın vakaları geliştirme döngüsünün dışında tut. | Yeni sürüm hangi örneği iyileştirdi, hangisinde geriledi? |
-| Paz | Bir geçerli öneriyi ve bir reddedilen çıktıyı göster. Şema kayması, rollback ve yetki sonuçlarını raporla. Gelecek haftanın iş durumlarını ve inceleme durumlarını ayrı çiz. | Önerinin hazır olmasıyla insanın onu kabul etmesi arasında ne değişir? |
+| Mon | Define the summary, category, priority, brief reason and human-review fields. Reuse the product’s priority values. Document the first category list and give examples of how to label ambiguous tickets. | Which decision cannot be made from a model-generated confidence percentage alone? |
+| Tue | Connect the Pydantic schema to Structured Outputs in the Responses API. Write tests for an unknown field, overlong text and an invalid enum value. | What content error could still pass the schema? |
+| Wed | Handle refusals, incomplete responses, output cut off by a token limit, and validation failures separately. Give the user a path to retry or request manual review. | Which response can be saved as a successful suggestion? |
+| Thu | Design the suggestion table and Alembic migration. Enforce the relationship between the ticket and its organization in the database. Define fields for model, prompt version, usage, duration and review. | Which layers reject an accidental link to another organization’s ticket? |
+| Fri | Store a pending suggestion using the synchronous repository and service, then read it through a scoped query. Test rollback on write failure, cross-organization access denial and preservation of the original ticket. | Why should the current priority stay in place while the suggestion is pending? |
+| Sat | Expand the labeled cases. Compare two prompt versions on the same examples. Keep the held-out cases outside the development loop. | Where did the new version improve, and where did it regress? |
+| Sun | Demonstrate one valid suggestion and one rejected output. Report schema drift, rollback and authorization check results. Sketch job states and review states separately for next week. | What changes between a suggestion becoming available and a person accepting it? |
 
-**Not ve teslim.** Bir sayfada çıktı sözleşmesini ve `pending / accepted / rejected` geçişlerini açıkla. Önerilen dal `feature/week-22-ticket-suggestions`. Örnek commit: `week-22: persist validated ticket suggestions`. Korumalı PostgreSQL testinin ve şema kontrolünün sonuçları haftalık rapora girer. [Structured Outputs rehberi](https://developers.openai.com/api/docs/guides/structured-outputs)
+**Notes and delivery.** Explain the output contract and the `pending / accepted / rejected` transitions on one page. Suggested branch `feature/week-22-ticket-suggestions`. Example commit `week-22: persist validated ticket suggestions`. Record the guarded PostgreSQL test and schema-check results in the weekly report. [Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs)

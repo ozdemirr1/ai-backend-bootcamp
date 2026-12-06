@@ -1,219 +1,127 @@
-# Ay 5 — Backend sistem temelleri ve güvenilir iş yürütme
+# Month 5 — Backend systems fundamentals and reliable background jobs
 
-3 Kasım 2026 tarihinde kullanıcı tarafından onaylanan kapsam. Bu bir uygulama
-planıdır; aşağıdaki çıktılar henüz üretilmiş veya doğrulanmış değildir.
+Furkan approved this scope on 3 November 2026. The dates, estimates and unchecked acceptance items below record the plan as it stood that day. The [Month 5 report](../monthly-reports/month-05.md) records the subsequent results.
 
-## Amaç ve sınırlar
+## Objectives and scope
 
-Docker + Compose + Redis cache/rate limiting + Celery + GitHub Actions CI +
-retry/idempotency + temel Linux/networking/logging. Python/FastAPI bilgisini
-çalıştırılabilir, gözlemlenebilir ve hata davranışı anlaşılmış bir sisteme taşımak.
+Use Docker, Compose, Redis caching and rate limiting, Celery, GitHub Actions, retries and idempotency to run and observe a Python/FastAPI system. Use basic Linux, networking and logging tools to explain what happens when it fails.
 
-Yeni React özellikleri, frontend yeniden tasarımı, RAG, MCP, agents, Kubernetes,
-AI görevleri, async SQLAlchemy ve sağlayıcı taşıması kapsam dışıdır. Mevcut React
-build'i korunur; mevcut frontend CI kaldırılmaz. RQ yerine Celery seçilmiştir.
+Keep the existing React build and frontend CI. Use Celery for the worker. The scope excludes new React features, a frontend redesign, RQ, RAG, MCP, agents, Kubernetes, AI tasks, async SQLAlchemy and a hosting provider migration. The accompanying market research informed the decision. Its statistics and job listings were not independently verified for this plan.
 
-Eklenen piyasa metni karar bağlamıdır; içindeki istatistik ve ilan iddiaları bu
-çalışmada bağımsız doğrulanmadı, doğrulanmış araştırma olarak aktarılmadı.
+## Schedule and capacity
 
-## Takvim ve kapasite varsayımı
+Furkan set the start date to **4 November 2026**. Shift the daily schedule by one day to preserve the learning sessions. The planned finish is 30 November. The weeks are work blocks and can start on any day.
 
-Kullanıcının belirlediği başlangıç **4 Kasım 2026**. Öğrenme günlerini sıkıştırmamak
-için tüm günlük takvim bir gün kaydırıldı; hedef kapanış 30 Kasım. Haftalar bu
-ay için çalışma bloklarıdır, Pazartesi–Pazar takvim haftası olmak zorunda değildir.
-
-| Hafta | Önerilen tarihler | Odak | Tahmini aktif süre |
+| Week | Proposed dates | Focus | Estimated active time |
 | --- | --- | --- | --- |
-| [17](../weekly-reports/week-17-plan.md) | 4–9 Kasım | Dockerfile, Linux ve Docker build CI | 20–24 saat |
-| [18](../weekly-reports/week-18-plan.md) | 10–16 Kasım | Compose, config, migration, PostgreSQL CI | 20–26 saat |
-| [19](../weekly-reports/week-19-plan.md) | 17–23 Kasım | Scoped stats, cache ve rate limiting | 20–26 saat |
-| [20](../weekly-reports/week-20-plan.md) | 24–30 Kasım | Celery, retry, idempotency ve sistem kabulü | 24–32 saat |
+| [17](../weekly-reports/week-17-plan.md) | 4–9 November | Dockerfile, Linux and Docker build CI | 20–24 hours |
+| [18](../weekly-reports/week-18-plan.md) | 10–16 November | Compose, configuration, migrations and PostgreSQL CI | 20–26 hours |
+| [19](../weekly-reports/week-19-plan.md) | 17–23 November | Scoped statistics, caching and rate limiting | 20–26 hours |
+| [20](../weekly-reports/week-20-plan.md) | 24–30 November | Celery, retries, idempotency and system acceptance | 24–32 hours |
 
-Toplam 84–108 saat bir tahmindir, çalışılmış süre değildir. Week 17 kısa bir ilk
-haftadır. Her hafta ortasında kapasite kontrolü yapılır; yetmezse tarih güncellenir,
-testler düşürülmez veya işler tamamlanmış gösterilmez. Önceki yoğun Week 16 temposu
-bu aya otomatik taşınmaz. Günlük sıralama hafta planlarında öneridir.
+The total estimate is 84–108 hours. Week 17 is a short opening week. Review capacity midway through each week. If more time is needed, revise the dates and retain the planned tests and learning checks. Week 16's intensive pace does not set the expectation for this month. Each weekly plan proposes a daily sequence.
 
-## Öğrenme sözleşmesi
+## Learning agreement
 
-Kullanıcının son onayı: öğrenme bölümleri, GitHub Actions dahil, mevcut kod veya
-test sayısı gerekçesiyle kısaltılmaz. Çalışan proje, bağımsız yetkinlik kanıtı değildir.
-Her konu şu sırayla işlenir:
+Furkan asked to cover each learning topic in full, including GitHub Actions, regardless of existing code or test counts. For each topic:
 
-1. Kavram ve neden ihtiyaç duyulduğu; küçük benzer örnek.
-2. Öğrenenin sonucu tahmin etmesi ve örneği çalıştırması.
-3. OpsDesk üzerinde sınırlı değişiklik.
-4. Kontrollü hata üretme, log okuma ve hatayı düzeltme.
-5. İlgili test, kısa konu notu ve tasarım kararını kendi sözleriyle açıklama.
+1. Explain the concept and its purpose using a small, comparable example.
+2. Have the learner predict the outcome and run the example.
+3. Make a bounded change in OpsDesk.
+4. Introduce a controlled failure, read the logs and correct the problem.
+5. Run the relevant test, write a short topic note and have the learner explain the design decision in their own words.
 
-Küçük deneyler yeni bir yan projeye dönüşmez. Mentor mimariyi açıklar ve review
-yapar; öğrenen temel adımları tekrar kurar. Hazır kod verilmesi öğrenme kontrolünün
-yerine geçmez. Günlük oturum için yaklaşık dağılım: %25 kavram/örnek, %45 uygulama,
-%20 test/hata teşhisi, %10 not ve anlatım; gerçek ihtiyaca göre değişebilir.
+Keep experiments small. The mentor explains the architecture and reviews the work. The learner repeats the core steps independently. A typical session allocates 25% to concepts and examples, 45% to implementation, 20% to tests and diagnosis, and 10% to notes and explanation. Adjust the split as needed.
 
-## GitHub Actions öğrenme hattı
+## GitHub Actions learning sequence
 
-- **Week 17:** CI ile CD farkı; YAML, workflow, event, runner, job, step,
-  `uses`/`run`, çalışma dizini, exit code, PR/push tetikleyicileri. Mevcut workflow'u
-  satır satır açıkla; küçük bir kontrolü yaz, bilerek boz ve logdan düzelt.
-  Checkout, Python/Node kurulumu ve kilitli bağımlılıklardan sonra Ruff/pytest/
-  frontend/Docker build adımlarının neden bu sırada olduğunu öğren.
-- **Week 18:** `needs`, job izolasyonu, service container, healthcheck, env/secrets,
-  minimum token izinleri ve güvenilmeyen PR kodu. Production secret kullanılmadan
-  PostgreSQL hazırlığı, guarded schema/data testleri, migration kontrolü ve başarısız
-  job logları. Runner üzerinde çalışan test ile container içindeki localhost farkı.
-- **Week 19:** Dependency cache ile ürün Redis cache farkı; cache key ve lockfile,
-  artifact/log ile cache farkı, Redis service entegrasyonu, timeout ve deterministik
-  test. Bozuk bir Redis bağlantısını CI logundan teşhis et; flaky testi retry ile gizleme.
-- **Week 20:** Gerçek worker/broker testi, servis loglarının hata halinde toplanması,
-  cleanup, job timeout ve check sonuçları. PR checks ile merge kuralları arasındaki
-  farkı öğren; ücretli veya repo ayarı değişikliği varsayma. Docker build başarısı
-  ile çalışan sistem smoke testini ayır. Otomatik production deploy bu ay zorunlu değil.
+- **Week 17.** Explain CI and CD, YAML, workflows, events, runners, jobs, steps, `uses`, `run`, working directories, exit codes, and PR and push triggers. Walk through an existing workflow line by line. Write a small check, deliberately break it and diagnose the failure from its logs. Explain why checkout, Python/Node setup and locked dependency installation precede the Ruff, pytest, frontend and Docker checks.
+- **Week 18.** Learn `needs`, job isolation, service containers, health checks, environment variables, secrets, minimum token permissions and the trust boundary for PR code. Set up PostgreSQL with disposable credentials, run guarded schema and data tests, check migrations and inspect a failed job. Explain what localhost refers to on the runner and inside a container.
+- **Week 19.** Compare the CI dependency cache with the product's Redis cache. Cover cache keys, lockfiles, artifacts, logs, Redis service integration, timeouts and deterministic tests. Diagnose a broken Redis connection from CI logs and investigate flaky checks before considering a retry.
+- **Week 20.** Test a real worker and broker. Collect service logs on failure, clean up resources, set job timeouts and interpret the checks. Explain how PR check results relate to merge rules. Use the existing repository settings without assuming a paid plan. Verify startup with a runtime smoke test after building the image. Automated production deployment is outside this month's requirements.
 
-CI öğrenme kabulü: öğrenen mevcut workflow'u açıklayabilir, küçük bir job'ı örnekten
-uyarlayabilir ve başarısız bir çalışmayı logdan düzeltebilir. Yeşil işaret veya test
-sayısı tek başına bu kabulü karşılamaz.
+For acceptance, the learner explains an existing workflow, adapts a small job from an example and fixes a failed run using its logs.
 
-## Hedef mimari
+## Target architecture
 
-Mevcut monorepo korunur: `src/opsdesk`, `migrations`, `tests`, `frontend`.
-Kullanıcının backend/ ağacı mantıksal bileşen ayrımıdır; klasör taşıma şartı değildir.
+Keep the monorepo structure with `src/opsdesk`, `migrations`, `tests` and `frontend`. The proposed backend tree describes logical responsibilities and can be implemented in the existing directories.
 
-- Kök `Dockerfile`: kilitli Python bağımlılıkları; API ve worker aynı uygulama
-  image'ından farklı komutlarla başlar. Mevcut React çıktısı gerektiğinde build
-  aşamasında üretilip FastAPI tarafından sunulur; yeni frontend servisi zorunlu değil.
-- `docker-compose.yml`: API, PostgreSQL, Redis ve Week 20'de Celery worker.
-  Migration tek seferlik servis, güvenilir gönderim için küçük outbox dispatcher
-  ayrı process/servis olabilir. Genel amaçlı event platformu yapılmaz.
-- Redis: disposable cache/rate-limit ve broker sorumluluklarının eviction/persistence
-  ihtiyaçları ayrılır. Broker için ayrı Redis instance'ı tercih edilir; sadece DB
-  numarasını ayırmak bellek politikalarını birbirinden bağımsız yapmaz.
-- `.dockerignore`, secrets içermeyen `.env.example`, README başlangıç/test/kurtarma
-  komutları. Secrets image layer, build arg, Git veya log içine girmez.
-- Mevcut `.github/workflows/ci.yml` genişletilir; yeni paralel CI kopyası oluşturulmaz.
+- The root `Dockerfile` uses locked Python dependencies. The API and worker start from the same image with different commands. Build the existing React assets during the build stage as needed and serve them from FastAPI.
+- Use `docker-compose.yml` for the API, PostgreSQL, Redis and, in Week 20, a Celery worker. Run migrations as a one-shot service. A small outbox dispatcher may run in a separate process or service. Keep it specific to this job.
+- Separate the eviction and persistence needs of disposable cache/rate-limit data from those of the broker. Prefer a separate Redis instance for the broker. Logical database numbers share the instance's memory policy.
+- Include `.dockerignore`, a secret-free `.env.example`, and README commands for startup, testing and recovery. Keep secrets out of image layers, build arguments, Git and logs.
+- Extend the existing `.github/workflows/ci.yml` where applicable and avoid duplicating the pipeline.
 
-Temiz checkout'ta Docker/Compose kurulu ve belgelenmiş yerel secret/config hazırlığı
-bir kez yapıldıktan sonra `docker compose up --build` tüm gerekli servisleri başlatır.
-Bu, ilk config hazırlığını gizleyen veya hardcoded secret kullanan bir vaat değildir.
+On a clean checkout with Docker and Compose installed, document the one-time local configuration and secret setup. After that setup, `docker compose up --build` should start all required services.
 
-## Teknik sözleşmeler
+## Technical contracts
 
-### Docker/Compose ve veri
+### Docker, Compose and data
 
-Image/container/venv farkı, PID 1/sinyaller, non-root runtime, port binding, DNS,
-servis adları, volume ve loglar uygulama üzerinde öğrenilir. Production-oriented
-image, production-ready sistem sertifikası değildir. Readiness ile process'in
-başlaması ayrı tutulur; migration başarısızsa API/worker başlamaz. Migration rolü
-worker/runtime ortamına gereksiz yere aktarılmaz. Volume silmek normal kapatma değildir.
+Use the application to explain images, containers, virtual environments, PID 1, signals, a non-root runtime, port bindings, DNS, service names, volumes and logs. Assess production readiness separately from image packaging. Distinguish process startup from readiness. A failed migration must block API and worker startup. Keep migration credentials out of the runtime and worker environments. Preserve volumes on routine shutdown.
 
-Destructive test hedefi yalnızca `opsdesk_product_test` kalır. CI testleri runner'da
-çalışıp disposable PostgreSQL'e 127.0.0.1 üzerinden bağlanır; mevcut guard'a uyar.
-Container içi servis adı için guard gevşetilmez. Gerekirse yeni allowlist ayrı
-karar/test incelemesi ister. Dev, test ve hosted veri/credential'ları ayrıdır.
+Restrict destructive tests to `opsdesk_product_test`. Run CI tests on the runner and connect to disposable PostgreSQL at 127.0.0.1, keeping the existing guard. A container service hostname would require a separately reviewed and tested allowlist change. Keep development, test and hosted data and credentials separate.
 
-### Redis/cache/rate limit
+### Redis caching and rate limiting
 
-Önce cache'siz `GET /organizations/{organization_id}/ticket-stats` sözleşmesi:
-mevcut durum başına Ticket sayısı, customer için yalnızca kendi kayıtları, staff
-için aynı organizasyon. Yeni grafik veya React paneli zorunlu değildir.
+First establish the uncached contract for `GET /organizations/{organization_id}/ticket-stats`. Count tickets per current status. Customers see only their own records. Staff see records within the same organization. The endpoint can be demonstrated without a chart or a new React panel.
 
-Her istekte güncel yetki kontrolü cache'den önce yapılır. Key; organizasyon,
-görünürlük/kullanıcı kapsamı, sorgu ve şema sürümünü içerir. TTL ve invalidation
-ölçülür. Ticket create commit'inden sonra ilgili stats geçersizleştirilir; rollback
-etmez. Eşzamanlı eski sorgunun cache'i yeniden doldurma yarışı test edilir.
-Yalnızca durum sayıları için öncelik değişimi gereksiz invalidation istemez.
-Redis cache kesintisinde kontrollü DB fallback ve timeout; yetki fallback'i yoktur.
+Check current authorization on every request before looking in the cache. Include the organization, visibility or user scope, query and schema version in the key. Measure TTL and invalidation. Invalidate the relevant statistics after a ticket creation commits. A rollback leaves the cache alone. Test a race where an older concurrent query repopulates the cache. Changing priority does not affect per-status counts. Apply a timeout and fall back to an authorized database query during a Redis cache outage.
 
-Kayıt/login için sınırlı rate-limit politikası: atomik sayaç+expiry, 429 ve
-Retry-After, güvenilir proxy/IP sınırı, ham parola/token loglamama. İstemcinin
-X-Forwarded-For değerine kör güvenilmez. Limiter store kesintisi için açık politika
-önerisi güvenli 503; cache fallback'inden ayrıdır. Eşikler uygulanmadan önce seçilir.
-Session/cache farkı öğrenilir; JWT/session/refresh-token mimarisi değiştirilmez.
+For registration and login, use an atomic counter with expiry, HTTP 429 and Retry-After. Define trusted proxy and client IP handling before accepting X-Forwarded-For. Keep raw passwords and tokens out of logs. The proposed response when the limiter store is unavailable is HTTP 503. Choose thresholds before implementation. Explain how sessions differ from caching and retain the current JWT, session and refresh-token design.
 
-### Celery ve idempotency
+### Celery and idempotency
 
-Öğretim sırası zorunludur: önce basit task → broker → worker ve yalnızca simülasyon
-logu; sonra kontrollü hata/retry/timeout; ardından kalıcı sonuç ve duplicate testi;
-en son commit/publish boşluğu deneyi ve küçük outbox/dispatcher. İlk örneğe bütün
-altyapı yüklenmez. Aşağıdaki sözleşme ay sonu hedefidir, ilk günün işi değildir.
+Teach a simple task, broker and worker with a simulation log first. Next exercise controlled failures, retries and timeouts. Add a durable result and test duplicate delivery. Finally, demonstrate the gap between committing and publishing, then introduce the small outbox and dispatcher.
 
+The first job simulates a ticket notification. Real email and AI calls are outside its scope. Store the ticket and notification event in the same PostgreSQL transaction. A small dispatcher publishes committed events to the broker. A crash before or after publication can result in redelivery. Pass only the ID to the worker and load the record from the database. Bound retries for transient errors with backoff, jitter and timeouts. Surface permanent failures in a visible failed state.
 
-İlk iş gerçek e-posta veya AI değildir: Ticket bildirimi simülasyonu.
-Ticket ve notification event aynı PostgreSQL transaction'ında kaydedilir.
-Küçük outbox dispatcher commit edilmiş event'i broker'a yollar; publish öncesi/
-sonrası çökme tekrar teslim doğurabilir. Worker yalnızca ID taşır, gerekli kaydı
-DB'den okur. Retry yalnızca geçici hatalarda, sınırlı sayıda backoff/jitter ve timeout
-ile yapılır; kalıcı hata görünür failed durumuna gider. Sonsuz retry yoktur.
+Enforce one durable simulated-notification record per event ID through a unique constraint and transaction. Duplicate or concurrent deliveries produce one logical result. The log label is `notification_simulated`. Exactly-once logging and exactly-once delivery to an external service are outside this guarantee.
 
-Bir event ID için tek kalıcı simulated-notification kaydı, unique constraint ve
-transaction ile sağlanır. Duplicate/concurrent delivery yeni mantıksal sonuç
-oluşturmaz. Log satırının tam bir kez yazılması veya gerçek dış servis için exactly-once
-iddiası yapılmaz. Log açıkça `notification_simulated` der.
+Write a short note on how an Idempotency-Key contract could prevent a repeated HTTP POST from creating two tickets. General HTTP middleware is optional. This month's required guarantee covers the worker and its durable simulation result. Repeated HTTP requests need their own idempotency contract.
 
-Task idempotency, HTTP POST idempotency değildir. Aynı HTTP isteğinin iki Ticket
-oluşturmasını önleyen Idempotency-Key sözleşmesi küçük öğrenme notu olarak incelenir;
-ürüne genel middleware zorunlu değildir. Bu ayın zorunlu idempotency çıktısı worker
-ve kalıcı simülasyon sonucudur. HTTP idempotency yapılmadan POST tekrarına güvence verilmez.
+## CI and acceptance criteria
 
-## CI ve kabul koşulları
+Retain Ruff checks and formatting, non-integration pytest and frontend CI on PRs. Add the Docker build in Week 17. For Q03 in Week 18, run isolated schema checks followed by data tests. Add Redis and worker integration checks in Weeks 19–20. Serialize database suites that use the same target and use test-only credentials. Check startup separately from a successful image build.
 
-PR'da mevcut Ruff check/format ve non-integration pytest devam eder. Week 17'de
-Docker build eklenir; Week 18'de Q03 için izole schema ardından data testi job'u,
-Week 19–20'de Redis/worker entegrasyon kontrolleri eklenir. Frontend CI korunur.
-DB suite'leri aynı hedef üzerinde paralel çalıştırılmaz. Test-secret'ları production
-credential'ları değildir. Docker build testi tek başına startup kanıtı değildir.
+- [ ] After the documented setup, one Compose command supports a cold start and restart.
+- [ ] Explain health, readiness and failures involving migrations, ports, DNS and configuration.
+- [ ] Verify persistence across restart and isolate test, development and hosted targets.
+- [ ] Test cache hits, misses, TTL, invalidation and customer, staff and organization boundaries.
+- [ ] Test rate-limit concurrency, expiry, HTTP 429 and Redis outages.
+- [ ] A committed ticket event reaches the worker. Rollback creates no job.
+- [ ] Recover an event after a broker outage and verify one database result after duplicate delivery.
+- [ ] Verify retry exhaustion, worker restart outcomes and safe logs.
+- [ ] Ruff, pytest, Docker build and required integration jobs pass on the PR.
+- [ ] Complete the README, weekly reports and the learner's architecture explanation with evidence.
 
-- [ ] Belgelenmiş hazırlık sonrası tek Compose komutu; cold start ve restart geçer.
-- [ ] Health/readiness, başarısız migration, port/DNS/config hataları anlaşılır.
-- [ ] Veri restart sonrası korunur; test/dev/hosted hedefleri karışmaz.
-- [ ] Cache hit/miss/TTL/invalidation, customer/staff/tenant sınırları testlidir.
-- [ ] Rate limit eşzamanlılık, expiry, 429 ve Redis kesintisi testlidir.
-- [ ] Commit edilmiş Ticket event'i worker'a ulaşır; rollback'te iş oluşmaz.
-- [ ] Broker kesintisi sonrası event geri kazanılır; duplicate iş tek DB sonucu verir.
-- [ ] Retry tükenmesi/worker restart sonuçları ve güvenli loglar doğrulanır.
-- [ ] PR'da Ruff, pytest, Docker build ve gerekli entegrasyon job'ları yeşildir.
-- [ ] README, haftalık raporlar ve öğrenenin mimari açıklaması kanıtla tamamlanır.
+## Independent month-end review
 
-## Ay sonu bağımsız uygulama kontrolü
+- [ ] Rebuild the environment from the README and explain how images, containers, networks and volumes relate.
+- [ ] Use logs to locate and correct a port, configuration or service connection failure.
+- [ ] Explain a CI job and fix a controlled failure.
+- [ ] Demonstrate cache hits, misses and access scope for the same statistics request.
+- [ ] Submit a job twice and explain why it produces one durable result.
+- [ ] Recover work created during a broker outage once the broker returns and explain the limits of recovery.
 
-- [ ] README ile ortamı yeniden kur; image, container, network ve volume ilişkisini anlat.
-- [ ] Bir port/config/servis bağlantı hatasını loglarla bulup düzelt.
-- [ ] Bir CI job'ını açıkla ve kontrollü başarısızlığı gider.
-- [ ] Aynı stats isteğinde cache hit/miss ve erişim kapsamını göster.
-- [ ] Bir işi iki kez gönder; kalıcı sonucun neden tek olduğunu açıkla.
-- [ ] Broker kapalıyken oluşan işi, broker açılınca geri kazan; sınırları anlat.
+Week 20 has the heaviest workload. Check retries and idempotency on 27 November, then the outbox and integration on 29 November. If learning or testing is incomplete, move the 30 November closing review before starting Month 6. The six-day opening week also requires an estimated 20–24 hours. These figures are planning assumptions.
 
-Week 20 en yoğun haftadır. 27 Kasım'da retry/idempotency kontrolü, 29 Kasım'da
-outbox ve entegrasyon kontrolü yapılır. Öğrenme veya test eksikse 30 Kasım kapanışı
-ertelenir; Ay 6 görevleriyle üst üste bindirilmez. İlk hafta da altı günlük bir
-aralıkta yaklaşık 20–24 saat gerektirir. Saatler kapasite varsayımıdır, taahhüt değil.
+## Carry-over and issue scope
 
-## Devreden işler ve issue sınırları
+Issues #19 and #24 were closed as completed on 3 November. Target #25, PostgreSQL CI, in Week 18. Keep #26, the broader backend release, open until its dependencies are complete. Issues #16, #17, the assignment portion of #20, and #21, #22 and #23 remain in the backlog with dates to be decided separately.
 
-#19/#24 3 Kasım'da tamamlandı olarak kapatıldı. #25 PostgreSQL CI bu ay Week 18'e
-hedeflenir. #26 kapsamlı backend yayını, bağımlılıkları bitmeden kapatılmaz.
-#16/#17/#20'nin atama kısmı/#21/#22/#23 mevcut backlog'dur; bunların tamamını bu aya
-sıkıştırma veya ay sonunda bitmiş gösterme. Tarihleri hâlâ ayrıca kararlaştırılmalı.
+At the start of Week 17, review the Month 4 dependency findings, provider audit, hosting usage and gaps in hosted backup, export and restore. Hosted recovery requires its own evidence. Implement rate limiting in Week 19 and assess hosted enablement separately. Broader demo invitations, new paid services and migration away from Railway require separate decisions.
 
-Ay 4'ten gelen dependency bulguları, provider audit, hosting kullanım kontrolü ve
-hosted backup/export/restore eksikleri Week 17 başında gözden geçirilir. Yerel
-Compose kanıtı hosted backup kanıtı sayılmaz. Rate-limit uygulaması Week 19'da
-ilerler; canlıya alınması ayrı rollout kontrolüdür. Geniş demo daveti, yeni ücretli
-hizmet veya Railway'den geçiş bu planla onaylanmış değildir.
+## Working method and references
 
-## Çalışma yöntemi ve kaynaklar
+Explain the reasoning and a small analogous example, implement the bounded change, have the learner review the code, verify it with pytest, integration or manual checks, and then commit. The learner should explain the failure, authorization and data boundaries. Keep product labels focused on behavior and record only observed test results and demonstrated independent work. Preserve weekly commit history with normal PR merges.
 
-Önce gerekçe ve küçük benzer örnek, ardından sınırlı uygulama, öğrenen code review,
-pytest/entegrasyon/manual doğrulama, sonra commit. Yeni işte hata/yetki/veri sınırını
-öğrenen açıklayabilmeli. Kodun kaynağını öne çıkaran ürün etiketleri eklenmez;
-bağımsız öğrenme ve test sonucu uydurulmaz. Haftalık normal merge geçmişi korunur.
+Official references used in the 3 November planning review:
 
-Resmi referanslar (3 Kasım plan incelemesi):
-- [Docker Compose startup/readiness](https://docs.docker.com/compose/how-tos/startup-order/)
-- [Celery tasks, retry ve idempotency](https://docs.celeryq.dev/en/stable/userguide/tasks.html)
-- [Redis INCR ve rate limiter örnekleri](https://redis.io/docs/latest/commands/incr/)
+- [Docker Compose startup and readiness](https://docs.docker.com/compose/how-tos/startup-order/)
+- [Celery tasks, retries and idempotency](https://docs.celeryq.dev/en/stable/userguide/tasks.html)
+- [Redis INCR and rate-limiter examples](https://redis.io/docs/latest/commands/incr/)
 
-Ay sonu CV cümlesi yalnızca kabul testlerinden sonra kullanılacak taslaktır:
-“FastAPI, PostgreSQL, Redis ve Celery için Docker Compose geliştirme ortamı kurdum;
-yetki kapsamına uygun cache, rate limiting ve retry/idempotency kontrollü bildirim
-simülasyonu ekledim; Ruff, pytest ve Docker build kontrollerini PR akışına bağladım.”
+Draft CV wording for use only after acceptance testing:
+
+> Built a Docker Compose development environment for FastAPI, PostgreSQL, Redis and Celery. Added authorization-scoped caching, rate limiting and a notification simulation with retry and idempotency controls. Integrated Ruff, pytest and Docker build checks into the pull request workflow.

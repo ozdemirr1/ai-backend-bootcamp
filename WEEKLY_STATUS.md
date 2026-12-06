@@ -1,6 +1,12 @@
 # Weekly Status
 
-## Current checkpoint — Month 5 closed, 4 December 2026
+## Current checkpoint — Month 6 plan prepared, 6 December 2026
+
+The [Month 6 plan](monthly-plans/month-06.en.md) sets out Weeks 21–24 for
+OpsDesk AI assistance. The proposed first session is [Week 21, day 1](weekly-reports/week-21-plan.en.md).
+Implementation, learner exercises and model evaluation are pending.
+
+## Previous checkpoint — Month 5 closed, 4 December 2026
 
 Furkan completed the independent architecture and failure-diagnosis review.
 The [monthly report](monthly-reports/month-05.md) records the verified

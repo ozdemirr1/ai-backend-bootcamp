@@ -122,9 +122,12 @@ fundamentals are taught fully; small examples, failure diagnosis and independent
 explanation precede completion claims.
 
 ### Month 6
-OpenAI SDK and Responses API, Structured Outputs, and bounded tool calling.
-Start versioned evals with the first AI feature, including quality, authorization,
-failure behavior, latency, and cost.
+The [Month 6 learning plan](monthly-plans/month-06.en.md) uses the OpenAI Python SDK
+and Responses API for Ticket summaries, category and priority suggestions.
+Weeks 21–24 connect validated output to Celery, scoped read-only tools and staff
+review. Versioned evaluation starts with the first feature and grows to 60
+synthetic cases, with Python, Promptfoo and CI checks for quality, authorization,
+failure behavior, latency and cost. Compare MCP conceptually after direct tool calling.
 
 ### Month 7
 RAG fundamentals, embeddings, document upload, and early retrieval/answer evals.
@@ -165,7 +168,7 @@ for delivered scope, dependencies and the next decisions.
 - Month 3: Deployed OpsDesk backend preview
 - Month 4: Deployed OpsDesk full-stack demo
 - Month 5: Verified Compose environment, scoped Redis cache/rate limiting, retry/idempotent Celery notification simulation and PR Docker/integration checks
-- Month 6: OpsDesk AI integration, repeatable evaluation baseline, and live demo
+- Month 6: Staff-reviewed OpsDesk AI suggestions, repeatable evaluation and a reproducible demo. Hosted delivery depends on operational readiness.
 - Month 8: DocuMind demo with retrieval evaluation
 - Month 9: HireMatch AI MVP
 - Month 10: Production engineering improvements

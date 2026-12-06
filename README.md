@@ -8,13 +8,16 @@ Production AI is the direction of the roadmap, not a claim of current readiness.
 
 ## Month 5 completed
 
-Month 5 ran from 4 November to 4 December 2026. Its planned 30 November
-acceptance covered Docker packaging, Compose startup and persistence, scoped
+[Month 5 completed on 4 December 2026](monthly-reports/month-05.md) ·
+Next up is [Month 6 — AI-assisted ticket review](monthly-plans/month-06.md).
+
+Month 5 began on 4 November. The acceptance review was scheduled for
+30 November and completed on 4 December. It covered Docker packaging,
+Compose startup and persistence, scoped
 Redis caching, authentication rate limits and durable Celery notifications.
 Furkan completed the architecture review after verifying the worker trace
 and diagnosing startup and delivery failures.
 
-- [Month 5 report and operational follow-up](monthly-reports/month-05.md)
 - [Week 20 evidence](weekly-reports/week-20.md)
 - [Month 5 plan](monthly-plans/month-05.md)
 
@@ -25,9 +28,11 @@ On 6 December, the hosted OpsDesk homepage and readiness endpoint returned HTTP
 ## Month 04 checkpoint — 2 November 2026
 
 **Month 04 UI/integration delivered; technical review and Month 05 handoff recorded.**
-At that checkpoint, the [OpsDesk preview](https://opsdesk-production-448f.up.railway.app/) used protected
-workspaces, real Ticket creation/search/detail, persisted comments and role-aware
-priority changes. Tailwind/responsive layout, modal, success feedback and keyboard/
+At that checkpoint, the hosted preview supported protected workspaces, Ticket creation
+and search, persisted comments and role-aware priority changes. The
+[2 November screenshot](https://github.com/ozdemirr1/opsdesk/blob/fd9daac26e85077a841703592500b1d5787e8d33/docs/images/ticket-detail-2026-11-02.png)
+shows the Ticket detail view with a persisted comment and its priority.
+Tailwind/responsive layout, modal, success feedback and keyboard/
 empty/loading/error handling shipped through
 [OpsDesk PR #49](https://github.com/ozdemirr1/opsdesk/pull/49) at `8a633d0`.
 

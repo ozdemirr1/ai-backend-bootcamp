@@ -105,6 +105,10 @@ not a claim that the current product still uses mock data. Month 05 preparation
 must carry these items visibly rather than silently marking the whole checklist done.
 
 ### Month 5
+
+Completed on 4 December 2026 following the planned 30 November acceptance.
+See the [Month 5 report](monthly-reports/month-05.md) for verified outcomes.
+
 Docker/Compose, Redis caching and rate limiting, Celery workers with bounded
 retry/idempotency, Linux/networking/logging and expanded GitHub Actions CI.
 Approved scope on 3 November: [Month 05 plan](monthly-plans/month-05.md),

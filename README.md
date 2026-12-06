@@ -79,7 +79,8 @@ specific checks; they do not substitute for independent learner explanations.
 
 Current stack: Python, FastAPI, PostgreSQL, SQLAlchemy, Alembic, React,
 TypeScript, Tailwind, Docker Compose, Redis, Celery and GitHub Actions.
-Month 6 planning awaits Furkan’s instruction.
+Month 6 covers staff-reviewed AI suggestions for OpsDesk.
+The [Month 6 plan](monthly-plans/month-06.md) links to the daily schedules for Weeks 21–24.
 
 ## Repository guide
 

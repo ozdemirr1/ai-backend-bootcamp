@@ -128,6 +128,14 @@ explicit procedure rather than silently discarded.
 | 29 November | Add real worker/broker CI smoke coverage and safe failure-log artifacts. Exercise full Compose startup and request/event/task correlation. | A real worker executes a task; eager-only tests are insufficient. Job timeouts, readiness, failure logs and scoped cleanup are explained. |
 | 30 November | Run Month 5 acceptance, update README, weekly/monthly evidence and handoff, and explain the architecture independently. | Missing gates delay closure. Publish only observed results; normal PR merges preserve daily history. Do not start Month 6 before required dependencies pass. |
 
+## Acceptance reconciliation — 6 December 2026
+
+The checked items below were accepted on 4 December. [Week 20 evidence](week-20.md)
+records the retry, idempotency, outbox, isolation and startup checks, the
+published-source rebuild and restart, and the independent learner review.
+[The monthly report](../monthly-reports/month-05.md) records the closure and
+operational follow-up. Product PR #54 and education PR #20 merged normally.
+
 ## Test, CI and safety contract
 
 Destructive product tests remain restricted to guarded `opsdesk_product_test`.
@@ -146,16 +154,16 @@ not environment dumps or credentials. Explain PR checks versus branch protection
 no paid feature or repository-policy change is assumed. Docker build alone does
 not prove startup, readiness or successful task processing.
 
-- [ ] Real broker/worker delivery and worker process separation demonstrated.
-- [ ] Temporary/permanent failures, timeout, bounded retry and exhaustion verified.
-- [ ] Duplicate/concurrent delivery produces one durable simulated result.
-- [ ] Ticket/outbox commit and rollback boundaries tested.
-- [ ] Broker outage and publish-gap recovery tested; worker restart behavior observed.
-- [ ] Unrelated events and tenants remain unchanged; task payload/log privacy checked.
-- [ ] Migration success gates DB-dependent API/worker startup; failed migration blocks them.
-- [ ] Documented configuration followed by Compose startup and restart succeeds without deleting volumes.
-- [ ] Existing regressions and real worker CI pass at the published commit.
-- [ ] Learner diagnoses a controlled failure and explains the architecture without relying on green checks alone.
+- [x] Real broker/worker delivery and worker process separation demonstrated.
+- [x] Temporary/permanent failures, timeout, bounded retry and exhaustion verified.
+- [x] Duplicate/concurrent delivery produces one durable simulated result.
+- [x] Ticket/outbox commit and rollback boundaries tested.
+- [x] Broker outage and publish-gap recovery tested; worker restart behavior observed.
+- [x] Unrelated events and tenants remain unchanged; task payload/log privacy checked.
+- [x] Migration success gates DB-dependent API/worker startup; failed migration blocks them.
+- [x] Documented configuration followed by Compose startup and restart succeeds without deleting volumes.
+- [x] Existing regressions and real worker CI pass at the published commit.
+- [x] Learner diagnoses a controlled failure and explains the architecture without relying on green checks alone.
 
 ## Notes, publication and Month 5 handoff
 
@@ -180,12 +188,12 @@ match tested functionality; do not claim deployment from CI success.
 Completing Week 20 closes roadmap Month 5 only after required acceptance gates
 pass. Calendar dates alone do not establish completion. Before closure:
 
-- [ ] Rebuild the documented development environment and verify restart/persistence.
-- [ ] Demonstrate Ticket → committed event → worker → durable simulation outcome.
-- [ ] Verify broker outage recovery, retry exhaustion and duplicate delivery.
-- [ ] Preserve cache, limiter, authorization, frontend and CI regressions.
-- [ ] Independently explain architecture and diagnose a controlled failure.
-- [ ] Publish weekly/monthly evidence and handoff, separating completed work from
+- [x] Rebuild the documented development environment and verify restart/persistence.
+- [x] Demonstrate Ticket → committed event → worker → durable simulation outcome.
+- [x] Verify broker outage recovery, retry exhaustion and duplicate delivery.
+- [x] Preserve cache, limiter, authorization, frontend and CI regressions.
+- [x] Independently explain architecture and diagnose a controlled failure.
+- [x] Publish weekly/monthly evidence and handoff, separating completed work from
   operational carry-over with explicit next actions.
 
 Hosted availability remains an open operational item. Automatic production deploy

@@ -18,10 +18,14 @@ and diagnosing startup and delivery failures.
 - [Week 20 evidence](weekly-reports/week-20.md)
 - [Month 5 plan](monthly-plans/month-05.md)
 
+On 6 December, the hosted OpsDesk homepage and readiness endpoint returned HTTP
+404. The verified development setup is documented in the
+[OpsDesk Compose guide](https://github.com/ozdemirr1/opsdesk/blob/main/docs/compose.md).
+
 ## Month 04 checkpoint — 2 November 2026
 
 **Month 04 UI/integration delivered; technical review and Month 05 handoff recorded.**
-The [OpsDesk preview](https://opsdesk-production-448f.up.railway.app/) uses protected
+At that checkpoint, the [OpsDesk preview](https://opsdesk-production-448f.up.railway.app/) used protected
 workspaces, real Ticket creation/search/detail, persisted comments and role-aware
 priority changes. Tailwind/responsive layout, modal, success feedback and keyboard/
 empty/loading/error handling shipped through
@@ -47,7 +51,7 @@ The learner supplied two review answers; the personal reflection is still open.
 ## Learning journey and evidence
 
 Weekly reports and the separate plans introduced after Week 01 continue through
-Months 03 and 04. The main change is
+Months 03, 04 and 05. The main change is
 where implementation lives: Month 01/02 exercises are here; product development
 moved to OpsDesk in Week 09. Later reports contain dated daily checkpoints;
 their opening summaries distinguish final outcomes from earlier pending work.
@@ -58,6 +62,7 @@ their opening summaries distinguish final outcomes from earlier pending work.
 | Month 02 · Weeks 05–08 | FastAPI, PostgreSQL, SQLAlchemy/Alembic, authentication and authorization in the learning API | [05](weekly-reports/week-05.md), [06](weekly-reports/week-06.md), [07](weekly-reports/week-07.md), [08](weekly-reports/week-08.md) | [Month 02 review](monthly-reports/month-02.md); original CI/deployment targets carried forward |
 | Month 03 · Weeks 09–12 | Separate OpsDesk product: design, architecture, CI/errors, schema, identity, Organization reads and Ticket creation | [09](weekly-reports/week-09.md), [10](weekly-reports/week-10.md), [11](weekly-reports/week-11.md), [12](weekly-reports/week-12.md) | [Month 03 retrospective](monthly-reports/month-03.md); workflow/comments and full backend release remained open |
 | Month 04 · Weeks 13–16 | React/TypeScript/Tailwind, protected real-data workspaces, Ticket creation/reads, comments and priority | [13](weekly-reports/week-13.md), [14](weekly-reports/week-14.md), [15](weekly-reports/week-15.md), [16 plan](weekly-reports/week-16-plan.md) | [Month 04 review](monthly-reports/month-04.md); UI/integration delivered, operational carry-over explicit |
+| Month 05 · Weeks 17–20 | Docker/Compose, scoped Redis cache, authentication limits, Celery and outbox recovery, six CI workflows | [17](weekly-reports/week-17.md), [18](weekly-reports/week-18.md), [19](weekly-reports/week-19.md), [20](weekly-reports/week-20.md) | [Month 05 review](monthly-reports/month-05.md); accepted 4 December 2026 |
 
 Week 01 records focus and outcomes in one report; subsequent weeks have separate
 plan/report files. Week 16 closes its implementation evidence on 2 November while
@@ -68,14 +73,13 @@ specific checks; they do not substitute for independent learner explanations.
 
 | Project | Current state | Planned direction |
 | --- | --- | --- |
-| [OpsDesk](https://github.com/ozdemirr1/opsdesk) | Active since Week 09; live workspace, Ticket creation/reads, comments and priority | Remaining workflow/membership operations; Docker/Redis in Month 05, AI in Month 06 |
+| [OpsDesk](https://github.com/ozdemirr1/opsdesk) | Workspace, Tickets, comments, priority, scoped Redis cache/rate limits and durable Celery simulation | Hosted availability and remaining workflow/membership operations |
 | DocuMind | Planned; no completed product claimed | Document upload, embeddings, pgvector retrieval and grounded answers in Months 07–08 |
 | HireMatch AI | Planned; no completed product claimed | CV/job matching with validated structured output in Month 09 |
 
 Current stack: Python, FastAPI, PostgreSQL, SQLAlchemy, Alembic, React,
-TypeScript, Tailwind and GitHub Actions;
-Docker/Redis/background jobs remain Month 05, OpenAI integration/evals Month 06,
-and RAG/pgvector Months 07–08. Prefer depth over unrelated technology switching.
+TypeScript, Tailwind, Docker Compose, Redis, Celery and GitHub Actions.
+Month 6 planning awaits Furkan’s instruction.
 
 ## Repository guide
 

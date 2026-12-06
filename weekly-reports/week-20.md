@@ -1,7 +1,13 @@
 # Week 20 report — Celery and reliable background work
 
 Original roadmap dates: 24–30 November 2026. Actual implementation started on
-29 November. This report records observed work, not completion of the full plan.
+29 November. Technical acceptance and learner review completed on 4 December.
+The product merged in [OpsDesk PR #54](https://github.com/ozdemirr1/opsdesk/pull/54)
+at `9acca51`, and the education records merged in
+[bootcamp PR #20](https://github.com/ozdemirr1/ai-backend-bootcamp/pull/20) at `9f3cfd3`.
+All six OpsDesk workflows passed on the merge commit. The
+[Month 5 report](../monthly-reports/month-05.md) records operational follow-up.
+The daily entries below preserve the evidence available at each checkpoint.
 
 ## 29 November — planned 24 November, learner lab
 

@@ -1,6 +1,15 @@
 # Weekly Status
 
-## Current checkpoint — Month 6 plan prepared, 6 December 2026
+## Current checkpoint — Week 21 learning, 7 December 2026
+
+Furkan completed Monday's manual exercises on next-token prediction and
+context. He explained how shortening the input changes the evidence available
+for a ticket summary. The [Week 21 report](weekly-reports/week-21.md) records
+his calculations and review. Tuesday starts with developer instructions,
+ticket text and supporting context. Provider implementation and evaluation
+remain scheduled later in the week.
+
+## Previous checkpoint — Month 6 plan prepared, 6 December 2026
 
 The [Month 6 plan](monthly-plans/month-06.md) sets out Weeks 21–24 for
 OpsDesk AI assistance. The proposed first session is [Week 21, day 1](weekly-reports/week-21-plan.md).

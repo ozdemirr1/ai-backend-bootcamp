@@ -19,5 +19,6 @@ the observation that the order appeared in the list after a refresh. Furkan
 explained why payment success would require separate evidence.
 
 Monday's review is complete. The exercises used hand counts and manual summary
-comparison. The next session covers developer instructions, ticket text and
+comparison. See the [token and context note](../notes/ai/tokens-and-context.md).
+The next session covers developer instructions, ticket text and
 supporting context in the [weekly plan](week-21-plan.md).

@@ -1,6 +1,15 @@
 # Weekly Status
 
-## Current checkpoint — Week 21 learning, 7 December 2026
+## Current checkpoint — Week 21 Tuesday exercise completed on 7 December 2026
+
+Furkan compared synthetic inputs by hand, removed the submission channel and
+explained why his one-sentence summary still held. He chose a 64-token cap for
+the request draft and identified the response fields that would confirm a
+token-limit interruption. See the [Week 21 report](weekly-reports/week-21.md).
+Wednesday starts with the OpsDesk provider interface and a service test using
+a fake provider without an API key. Live measurements remain pending.
+
+## Previous checkpoint — Week 21 Monday learning, 7 December 2026
 
 Furkan completed Monday's manual exercises on next-token prediction and
 context. He explained how shortening the input changes the evidence available

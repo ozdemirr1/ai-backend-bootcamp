@@ -47,3 +47,39 @@ symptom and recurrence. He predicted that the shorter budget could cut off the
 summary. On a live response he would check for `status == "incomplete"` and
 `incomplete_details.reason == "max_output_tokens"` before attributing the
 outcome to the cap. Actual token use and completion status remain unmeasured.
+
+## 8 December 2026 · Wednesday provider exercise completed ahead of schedule
+
+Furkan designed the synchronous `summarize(ticket_text: str) -> str` contract.
+He supplied a fake, injected it into the service and changed its reply to
+“Alternative summary.” He predicted that both assertions would pass because
+the service forwards the original input once and returns the provider's reply.
+His terminal run confirmed the prediction. He also wrote the Responses adapter,
+the output check and settings for the server-side model and key.
+
+An in-memory HTTP transport exercised OpenAI Python SDK 3.66.0. Before the
+output check, a simulated response with status `incomplete` returned the
+fragment “The page stayed”. After the change, the same case raised a
+`ValueError`. A completed response containing only spaces also raised an
+error. A completed response with text retained its internal spaces while
+leading and trailing whitespace was removed.
+
+Furkan ran the following command in the local OpsDesk virtual environment:
+
+```sh
+env -u OPENAI_API_KEY -u OPENAI_MODEL .venv/bin/python -m pytest -q tests/test_ticket_summary_service.py tests/test_openai_summary_provider.py
+```
+
+His result was **8 passed in 0.69s**. On final review, two cases were added for
+environment variables set to the empty string. The original cases deleted the
+variables. The final local run passed all **10 focused tests**. The full backend
+non-integration run passed **921 tests**, including the focused group, with 330
+deselected. Ruff lint and format checks passed.
+
+In the closing review Furkan explained how to supply another adapter when
+constructing the service. He identified three pending live checks: Turkish
+single-sentence output, preservation of the ticket's facts, and whether the
+64-token cap leaves enough room. Thursday starts with the synthetic input,
+retention settings, timeout and budget before the first live measurement.
+[OpsDesk commit f865209](https://github.com/ozdemirr1/opsdesk/commit/f865209) ·
+[OpsDesk PR #58](https://github.com/ozdemirr1/opsdesk/pull/58)

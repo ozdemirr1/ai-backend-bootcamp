@@ -1,6 +1,17 @@
 # Weekly Status
 
-## Current checkpoint — Week 21 Tuesday exercise completed on 7 December 2026
+## Current checkpoint — Week 21 Wednesday exercise completed on 8 December 2026
+
+The OpsDesk summary service and Responses adapter passed offline verification.
+Furkan ran the eight original tests and explained provider substitution and the
+limits of simulated output. The final local suite included two further cases
+for empty configuration values. See the [Week 21 report](weekly-reports/week-21.md)
+and [OpsDesk PR #58](https://github.com/ozdemirr1/opsdesk/pull/58).
+Thursday starts with data minimization, sensitive-field removal, timeout,
+storage and retention review. One budgeted synthetic call is planned to
+measure usage and duration.
+
+## Previous checkpoint — Week 21 Tuesday exercise completed on 7 December 2026
 
 Furkan compared synthetic inputs by hand, removed the submission channel and
 explained why his one-sentence summary still held. He chose a 64-token cap for

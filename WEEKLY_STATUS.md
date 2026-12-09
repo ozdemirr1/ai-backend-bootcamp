@@ -1,6 +1,16 @@
 # Weekly Status
 
-## Current checkpoint — Week 21 Wednesday exercise completed on 8 December 2026
+## Current checkpoint — Week 21 Thursday exercise completed on 9 December 2026
+
+Furkan ran one live summary on a minimized synthetic ticket. The response
+completed in 3,108 ms with 49 input and 28 output tokens. His review found
+that the Turkish sentence preserved both attempts and the symptom after sign-in
+without adding a cause. The [Week 21 report](weekly-reports/week-21.md) links
+the product commit and records the input, output, model and cost estimate.
+Friday starts with timeout, transient error, quota and configuration simulations.
+Predict the retry policy and call count before exercising each failure offline.
+
+## Previous checkpoint — Week 21 Wednesday exercise completed on 8 December 2026
 
 The OpsDesk summary service and Responses adapter passed offline verification.
 Furkan ran the eight original tests and explained provider substitution and the

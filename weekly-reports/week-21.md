@@ -83,3 +83,49 @@ single-sentence output, preservation of the ticket's facts, and whether the
 retention settings, timeout and budget before the first live measurement.
 [OpsDesk commit f865209](https://github.com/ozdemirr1/opsdesk/commit/f865209) ·
 [OpsDesk PR #58](https://github.com/ozdemirr1/opsdesk/pull/58)
+
+## 9 December 2026 · Thursday's first live summary
+
+Before the call, Furkan removed the contact sentence, theme and case identifier
+from the synthetic input. He kept the timing after sign-in and the recurrence
+on both attempts. He marked an inferred root cause as a failure criterion.
+An offline inspection of the SDK request verified the following input:
+
+```text
+Title: Blank page after sign-in
+Description: I signed in twice. Both times the page stayed blank.
+```
+
+The adapter sent the text with an instruction to summarize the reported facts
+in one Turkish sentence, `store=False` and a 64-token output cap. The local
+measurement command used a 20-second SDK timeout and zero retries. The session
+review covered response storage and the separate default abuse-monitoring
+retention policy. [OpenAI data controls](https://developers.openai.com/api/docs/guides/your-data)
+
+Furkan ran `.venv/bin/python scripts/measure_ticket_summary.py` once. His
+terminal printed the following measurement and summary. The script sets the
+case ID locally and prints the summary separately from the JSON record.
+
+```json
+{"case_id":"DEMO-THU-01","model":"gpt-5.4-mini-2026-03-17","attempts":1,"status":"completed","duration_ms":3108,"input_tokens":49,"output_tokens":28}
+```
+
+> Kullanıcı iki kez giriş yaptıktan sonra her iki seferinde de sayfanın boş kaldığını bildiriyor.
+
+Furkan identified the words preserving the symptom, its timing and both
+attempts. The single Turkish sentence added no diagnosis. His input selection
+and the offline inspection establish which fields were sent. The live result
+demonstrates summary quality and sufficient output budget for this one case.
+
+At the standard text rates reviewed on 9 December ($0.75 per million input
+tokens and $4.50 per million output tokens), the estimate assuming uncached
+input is $0.00016275. The terminal reported token counts and elapsed time.
+[Model pricing](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
+
+Local verification passed 13 focused tests and 924 backend non-integration
+tests including the focused tests. Ruff checks passed. New offline cases
+exercise successful completion, incomplete output and timeout for the
+measurement command. Friday starts with predicting when a failed request merits
+a retry and when retrying would repeat the same failure.
+[OpsDesk commit e8e4840](https://github.com/ozdemirr1/opsdesk/commit/e8e4840) ·
+[OpsDesk PR #58](https://github.com/ozdemirr1/opsdesk/pull/58)

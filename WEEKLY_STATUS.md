@@ -1,6 +1,15 @@
 # Weekly Status
 
-## Current checkpoint — Week 21 Thursday exercise completed on 9 December 2026
+## Current checkpoint — Week 21 Friday exercise completed on 10 December 2026
+
+Furkan completed the offline retry-count and safe-message review. The
+[Week 21 report](weekly-reports/week-21.md) records the failure cases, the
+six-attempt simulation and the product change in [OpsDesk PR #58](https://github.com/ozdemirr1/opsdesk/pull/58).
+Saturday starts with eight synthetic Turkish and English tickets spanning
+routine, urgent and ambiguous cases. Label expected facts before inspecting
+outputs, run the first Python check and identify one invented detail by hand.
+
+## Previous checkpoint — Week 21 Thursday exercise completed on 9 December 2026
 
 Furkan ran one live summary on a minimized synthetic ticket. The response
 completed in 3,108 ms with 49 input and 28 output tokens. His review found

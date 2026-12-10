@@ -129,3 +129,37 @@ measurement command. Friday starts with predicting when a failed request merits
 a retry and when retrying would repeat the same failure.
 [OpsDesk commit e8e4840](https://github.com/ozdemirr1/opsdesk/commit/e8e4840) ·
 [OpsDesk PR #58](https://github.com/ozdemirr1/opsdesk/pull/58)
+
+## 10 December 2026 · Friday provider failures and retry review
+
+Furkan predicted the HTTP count and user outcome for each synthetic failure.
+With SDK retries disabled, the first recovery test initially stopped at the
+service call with an SDK 503 exception. Furkan implemented exception translation
+and one bounded service retry. Repeating the test produced the expected
+summary on the second HTTP attempt. The service waits 250 ms before that retry.
+
+| Simulated condition | HTTP attempts | Observed outcome |
+| --- | ---: | --- |
+| 503 followed by success | 2 | Recovered summary returned |
+| Two 503 responses | 2 | Temporary failure with a generic availability message |
+| Read timeout | 1 | Timeout message acknowledges that the response did not arrive in time |
+| 429 with exhausted quota | 1 | Generic availability message |
+| Required API key missing | 0 | Configuration validation blocks client creation; the command reports the generic availability message |
+
+Furkan wrote the two English user messages and explained why a read timeout
+leaves the provider's completion and cost uncertain. Tests matched the messages
+exactly, preserved the original SDK causes, and distinguished a separate
+rate-limit code from exhausted quota. Coverage is at the service and command
+line. The measurement command retains its single-attempt policy.
+
+Furkan predicted three HTTP attempts per invocation with two SDK retries, and
+six across two outer executions. An in-memory HTTP transport observed 3 + 3
+attempts on persistent 503s. A loop simulated the outer job retry. The product
+service instead retries a 503 once and disables SDK retries in the provider
+factory. Its bound applies to one service invocation.
+
+Local keyless verification passed 23 focused tests and 934 backend
+non-integration tests including the focused cases (330 deselected). Ruff lint
+and format checks passed. All Friday scenarios ran offline.
+[OpsDesk commit 663372f](https://github.com/ozdemirr1/opsdesk/commit/663372f) ·
+[OpsDesk PR #58](https://github.com/ozdemirr1/opsdesk/pull/58)

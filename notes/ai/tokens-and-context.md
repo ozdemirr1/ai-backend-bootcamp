@@ -15,3 +15,17 @@ Use the instruction to ask for one sentence and `max_output_tokens` to bound gen
 For the Week 21 paper exercise, GPT-5.4 mini supports the Responses API and the `none` reasoning effort setting. Holding effort constant lets the exercise vary just the output cap. [Model documentation](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
 
 [Week 21 exercises](../../weekly-reports/week-21.md)
+
+## Counting attempts when a summary fails
+
+Count a request at the HTTP transport. Configuration validation can fail before
+the first request. A read timeout can occur after the provider accepted the
+input, so token consumption can be unknown. An exhausted quota requires a
+change in the available quota. A transient 503 can recover on a later attempt.
+
+When every layer retries the same persistent failure, its maximum attempts
+multiply. Two SDK retries give three HTTP attempts per SDK invocation. One
+outer retry gives two invocations, hence six HTTP attempts. In OpsDesk the
+service owns one 503 retry and the provider factory disables SDK retries.
+This bounds each service invocation. A redelivered job can invoke the service
+again and needs its own durable handling.

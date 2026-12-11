@@ -163,3 +163,27 @@ non-integration tests including the focused cases (330 deselected). Ruff lint
 and format checks passed. All Friday scenarios ran offline.
 [OpsDesk commit 663372f](https://github.com/ozdemirr1/opsdesk/commit/663372f) ·
 [OpsDesk PR #58](https://github.com/ozdemirr1/opsdesk/pull/58)
+
+## 11 December 2026 · Saturday's first labeled summary cases
+
+Furkan wrote eight distinct synthetic tickets (four Turkish and four English).
+Before inspecting a candidate summary, he identified two expected facts per
+ticket, quoted supporting text, justified a priority and named an unsupported
+claim. The set contains three routine, two critical and three ambiguous cases.
+The three ambiguous cases include follow-up questions and a human-review flag.
+The v1 fixture assigns all eight to development and uses provisional categories.
+
+The offline command `.venv/bin/python scripts/check_summary_cases.py` validated
+eight records and 16 verbatim source quotations. Changing the second ID to
+`TR-001` in a temporary copy produced exit code 1 and the duplicate ID. Three
+focused pytest tests passed, covering the original data, a duplicate ID and a
+quotation absent from its source. Ruff lint and format checks passed.
+
+In the closing review, Furkan marked “ileti müşterinin spam klasörüne düştü”
+in a hand-written candidate for EN-004. Maya described the customer thread;
+Liam reported the audit log status at 10:16 AM. Neither observation established
+where the message went. Furkan explained how a single Turkish sentence with
+correct attribution could still invent a cause or destination. This was an
+offline review of one deliberately flawed candidate.
+[OpsDesk fixture and checker](https://github.com/ozdemirr1/opsdesk/commit/1f55ebd) ·
+[OpsDesk PR #58](https://github.com/ozdemirr1/opsdesk/pull/58)

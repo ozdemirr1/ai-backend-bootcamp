@@ -1,6 +1,14 @@
 # Weekly Status
 
-## Current checkpoint — Week 21 Friday exercise completed on 10 December 2026
+## Current checkpoint — Week 21 Saturday exercise completed on 11 December 2026
+
+Eight synthetic development cases and their source quotations passed the first
+offline check. Furkan identified a fabricated spam-folder claim in the EN-004
+manual review. See the [Week 21 report](weekly-reports/week-21.md).
+Sunday starts with reproducing one success and one failure without an API key,
+sketching the provider boundary and drafting the Week 22 field list.
+
+## Previous checkpoint — Week 21 Friday exercise completed on 10 December 2026
 
 Furkan completed the offline retry-count and safe-message review. The
 [Week 21 report](weekly-reports/week-21.md) records the failure cases, the

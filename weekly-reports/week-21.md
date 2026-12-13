@@ -187,3 +187,65 @@ correct attribution could still invent a cause or destination. This was an
 offline review of one deliberately flawed candidate.
 [OpsDesk fixture and checker](https://github.com/ozdemirr1/opsdesk/commit/1f55ebd) ·
 [OpsDesk PR #58](https://github.com/ozdemirr1/opsdesk/pull/58)
+
+## 13 December 2026 · Sunday review and Week 22 handoff
+
+Furkan predicted two HTTP attempts in both offline scenarios. After a 503
+followed by success, the service returns the recovered summary. After two
+503s it raises `SummaryTemporarilyUnavailable`. He reproduced both outcomes
+from the OpsDesk checkout on Python 3.14.7:
+
+```sh
+env -u OPENAI_API_KEY -u OPENAI_MODEL .venv/bin/python -m pytest -v \
+  tests/test_openai_summary_provider.py \
+  -k 'service_retries_once_after_503 or service_stops_after_second_503'
+```
+
+His terminal reported **2 passed, 19 deselected in 1.08s**. In the second
+case, the transport recorded the same ticket text twice. The test captured the
+expected service exception and checked its SDK cause and status code.
+
+Furkan identified the provider boundary. The service calls the injected
+object's `summarize(ticket_text)` method. The `SummaryProvider` protocol
+describes that contract. The OpenAI adapter builds the request and extracts
+the response text. A change to the SDK's output accessor belongs in the
+adapter and its tests. The fake-provider service test can still assert the
+same input and returned reply.
+
+### Draft suggestion for TR-002
+
+Furkan proposed the five fields below before implementing a schema:
+
+```json
+{
+  "summary": "Kullanıcı bugün öğleden sonra 'Açık' durum filtresini seçtiğinde ticket listesinin boş göründüğünü, filtreyi temizlediğinde ise kayıtların geri geldiğini bildiriyor.",
+  "category": "ticket_filtering",
+  "priority": "medium",
+  "reason": "Gözlem: Kullanıcı yalnızca 'Açık' filtresinde listenin boş göründüğünü ve filtre temizlendiğinde kayıtların geri geldiğini bildiriyor; geri gelen kayıtlar arasında açık durumda ticket olup olmadığı veya başka kullanıcıların etkilendiği bilinmiyor. Karar: Kayıtlara filtresiz erişim sürdüğü ve etki kapsamı belirsiz olduğu için geçici olarak medium öncelik seçildi.",
+  "needs_human_review": true
+}
+```
+
+The ticket leaves two questions open: whether the unfiltered list contains
+an open ticket and how many users are affected. Furkan explained why `urgent`
+could pass an enum check yet overstate the reported impact. For a summary,
+the source also explicitly says the behavior **began** this afternoon.
+The proposed `ticket_filtering` is narrower than the fixture's provisional
+`ticket_management`. Monday's vocabulary review will resolve that choice
+across cases before validation or scoring. Review status belongs to the
+application; a new suggestion enters review as `pending`.
+
+### Weekly evidence
+
+- **Offline service and evaluation checks.** At OpsDesk `1f55ebd`, a separate
+  Sunday run of the three summary test modules passed all **26 tests** with
+  the key and model unset. The fixture checker validated eight development
+  cases and 16 source quotations.
+- **Live provider evidence.** The 9 December measurement remains the week's
+  single live case: 49 input tokens, 28 output tokens and 3,108 ms. Furkan
+  reviewed the Turkish output against the source. Sunday used offline tests.
+- **Publication.** On 13 December, OpsDesk PR #58 was an open draft at
+  `1f55ebd`; all 14 reported check entries passed, covering backend, frontend,
+  Docker, PostgreSQL, Redis and worker checks. Bootcamp PR #24 contains the
+  learning record. The [Week 22 plan](week-22-plan.md) starts with two labeled
+  tickets and a documented category vocabulary.

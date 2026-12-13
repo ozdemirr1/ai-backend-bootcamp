@@ -1,6 +1,19 @@
 # Weekly Status
 
-## Current checkpoint — Week 21 Saturday exercise completed on 11 December 2026
+## Current checkpoint — Week 21 learning closed on 13 December 2026
+
+Furkan reproduced the successful retry and exhausted retry without an API key,
+explained the provider boundary and drafted a five-field suggestion for TR-002.
+The [Week 21 report](weekly-reports/week-21.md) records his run, the separate
+26-test Sunday verification and the single live measurement from 9 December.
+Product evidence is on [OpsDesk PR #58](https://github.com/ozdemirr1/opsdesk/pull/58).
+
+Week 22 starts on 14 December. Use the [Week 22 plan](weekly-reports/week-22-plan.md)
+in the next weekly working chat. Compare two cases, settle the category
+vocabulary and distinguish an invalid priority from an allowed priority with
+insufficient evidence.
+
+## Previous checkpoint — Week 21 Saturday exercise completed on 11 December 2026
 
 Eight synthetic development cases and their source quotations passed the first
 offline check. Furkan identified a fabricated spam-folder claim in the EN-004

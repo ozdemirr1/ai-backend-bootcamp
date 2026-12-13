@@ -2,6 +2,12 @@
 
 [Month 6 plan](../monthly-plans/month-06.md) · Proposed dates 14–20 December 2026
 
+**Monday starting point.** Use the [Week 21 Sunday draft](week-21.md#draft-suggestion-for-tr-002)
+and the eight development cases. Compare the ambiguous TR-002 with the
+critical EN-001. Decide whether filtering needs its own category or belongs
+under the existing `ticket_management` label. Record the decision before
+testing the schema and assessing the evidence for each priority.
+
 **Weekly outcome.** Validate a suggestion against the allowed fields and store it against the ticket in the correct organization. Compare two responses. One contains an invalid priority. The other returns a valid `urgent` value with no supporting evidence in the ticket. A schema test should catch the first problem and a labeled case should expose the second.
 
 | Day | Work and expected output | Independent check and where to record it | End-of-day question |

@@ -1,6 +1,75 @@
 # Weekly Status
 
-## Current checkpoint — Month 6 plan prepared, 6 December 2026
+## Current checkpoint — Week 21 learning closed on 13 December 2026
+
+Furkan reproduced the successful retry and exhausted retry without an API key,
+explained the provider boundary and drafted a five-field suggestion for TR-002.
+The [Week 21 report](weekly-reports/week-21.md) records his run, the separate
+26-test Sunday verification and the single live measurement from 9 December.
+Product evidence is on [OpsDesk PR #58](https://github.com/ozdemirr1/opsdesk/pull/58).
+
+Week 22 starts on 14 December. Use the [Week 22 plan](weekly-reports/week-22-plan.md)
+in the next weekly working chat. Compare two cases, settle the category
+vocabulary and distinguish an invalid priority from an allowed priority with
+insufficient evidence.
+
+## Previous checkpoint — Week 21 Saturday exercise completed on 11 December 2026
+
+Eight synthetic development cases and their source quotations passed the first
+offline check. Furkan identified a fabricated spam-folder claim in the EN-004
+manual review. See the [Week 21 report](weekly-reports/week-21.md).
+Sunday starts with reproducing one success and one failure without an API key,
+sketching the provider boundary and drafting the Week 22 field list.
+
+## Previous checkpoint — Week 21 Friday exercise completed on 10 December 2026
+
+Furkan completed the offline retry-count and safe-message review. The
+[Week 21 report](weekly-reports/week-21.md) records the failure cases, the
+six-attempt simulation and the product change in [OpsDesk PR #58](https://github.com/ozdemirr1/opsdesk/pull/58).
+Saturday starts with eight synthetic Turkish and English tickets spanning
+routine, urgent and ambiguous cases. Label expected facts before inspecting
+outputs, run the first Python check and identify one invented detail by hand.
+
+## Previous checkpoint — Week 21 Thursday exercise completed on 9 December 2026
+
+Furkan ran one live summary on a minimized synthetic ticket. The response
+completed in 3,108 ms with 49 input and 28 output tokens. His review found
+that the Turkish sentence preserved both attempts and the symptom after sign-in
+without adding a cause. The [Week 21 report](weekly-reports/week-21.md) links
+the product commit and records the input, output, model and cost estimate.
+Friday starts with timeout, transient error, quota and configuration simulations.
+Predict the retry policy and call count before exercising each failure offline.
+
+## Previous checkpoint — Week 21 Wednesday exercise completed on 8 December 2026
+
+The OpsDesk summary service and Responses adapter passed offline verification.
+Furkan ran the eight original tests and explained provider substitution and the
+limits of simulated output. The final local suite included two further cases
+for empty configuration values. See the [Week 21 report](weekly-reports/week-21.md)
+and [OpsDesk PR #58](https://github.com/ozdemirr1/opsdesk/pull/58).
+Thursday starts with data minimization, sensitive-field removal, timeout,
+storage and retention review. One budgeted synthetic call is planned to
+measure usage and duration.
+
+## Previous checkpoint — Week 21 Tuesday exercise completed on 7 December 2026
+
+Furkan compared synthetic inputs by hand, removed the submission channel and
+explained why his one-sentence summary still held. He chose a 64-token cap for
+the request draft and identified the response fields that would confirm a
+token-limit interruption. See the [Week 21 report](weekly-reports/week-21.md).
+Wednesday starts with the OpsDesk provider interface and a service test using
+a fake provider without an API key. Live measurements remain pending.
+
+## Previous checkpoint — Week 21 Monday learning, 7 December 2026
+
+Furkan completed Monday's manual exercises on next-token prediction and
+context. He explained how shortening the input changes the evidence available
+for a ticket summary. The [Week 21 report](weekly-reports/week-21.md) records
+his calculations and review. Tuesday starts with developer instructions,
+ticket text and supporting context. Provider implementation and evaluation
+remain scheduled later in the week.
+
+## Previous checkpoint — Month 6 plan prepared, 6 December 2026
 
 The [Month 6 plan](monthly-plans/month-06.md) sets out Weeks 21–24 for
 OpsDesk AI assistance. The proposed first session is [Week 21, day 1](weekly-reports/week-21-plan.md).

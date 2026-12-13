@@ -6,10 +6,16 @@ This repository contains plans, learning notes, exercises and evidence;
 the real product code lives in [OpsDesk](https://github.com/ozdemirr1/opsdesk).
 Production AI is the direction of the roadmap, not a claim of current readiness.
 
+## Month 6 · AI-assisted ticket review
+
+[Week 21](weekly-reports/week-21.md) closed on 13 December with a tested
+summary provider, one measured live request and eight labeled development
+cases. [Week 22](weekly-reports/week-22-plan.md) starts with the suggestion
+schema and organization-scoped storage. See the [Month 6 plan](monthly-plans/month-06.md).
+
 ## Month 5 completed
 
-[Month 5 completed on 4 December 2026](monthly-reports/month-05.md) ·
-Next up is [Month 6 — AI-assisted ticket review](monthly-plans/month-06.md).
+[Month 5 acceptance and handoff · 4 December 2026](monthly-reports/month-05.md)
 
 Month 5 began on 4 November. The acceptance review was scheduled for
 30 November and completed on 4 December. It covered Docker packaging,

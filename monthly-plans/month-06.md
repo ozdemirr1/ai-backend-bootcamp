@@ -17,6 +17,14 @@ Month 5 verified organization and role checks backed by PostgreSQL, the React ti
 
 The proposed start is 7 December. Use the earlier term-time estimate of 14–16 hours per week. Week 23 brings the worker, authorization and UI together. Re-estimate the remaining work on Wednesday and move the acceptance review or demo if needed. Start each session with a concept and a small example, then implement it, observe a failure and answer the review question. Record the tests you ran, what you observed and one decision you can explain.
 
+### Daily work and repository records
+
+Use the monthly chat for roadmap decisions and one working chat per week. Begin with the day's expected result and a small analogous example. Furkan predicts what will happen, changes one condition, observes the result and explains it before closing. A hand calculation or a comparison of two inputs can demonstrate a concept before product code exists.
+
+In Bootcamp, add dated evidence to one weekly report, update `WEEKLY_STATUS.md` with the next starting point and keep reusable explanations under `notes/`. In OpsDesk, commit product code, migrations, tests, versioned evaluation cases, CI and instructions for running the product. Link to those changes from the learning report. Keep documentation in English. Synthetic ticket text can use either evaluation language.
+
+Close each session with the relevant files, week-based commit and publication status. Push scoped commits to the week's branch and continue its PR through the week. Use a normal merge after review. Record the environment and observed outcome for hand exercises, fake-provider tests and live measurements.
+
 ## How a suggestion moves through OpsDesk
 
 1. **Request.** The proposed first release covers active agents, admins and owners who can use the existing priority operation. FastAPI checks the current organization, membership, ticket and quota. Using the request ID, it saves the analysis job and the intent to dispatch it in one transaction, then returns HTTP 202 with the job ID.
@@ -30,6 +38,8 @@ The proposed start is 7 December. Use the earlier term-time estimate of 14–16 
 ## Measuring quality
 
 Start a small dataset in Week 21. Give each case an ID, language, primary scenario, expected priority and category, and facts the summary should preserve. Mark cases that warrant human review. Build up to **60 distinct synthetic tickets** in six primary groups: 20 routine, 10 critical, 10 ambiguous or incomplete, 5 long, 10 containing misleading instructions, and 5 Turkish/English language cases. Tag language across the other groups as well. Report development and held-out results separately.
+
+Suggested cumulative planning checkpoints are 8 labeled cases in Week 21, 30 in Week 22, 42 in Week 23 and 60 in Week 24. Record actual counts by scenario and language. Assign development or held-out IDs before prompt comparisons and keep related variants together. Use development cases for tuning. Freeze the model, prompt and dataset before the final held-out run and report its own denominators. When reporting the ten-critical-case target across the full set, identify which cases were used in development.
 
 | Measure | Starting target and reporting method |
 | --- | --- |

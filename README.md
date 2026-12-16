@@ -10,8 +10,10 @@ Production AI is the direction of the roadmap, not a claim of current readiness.
 
 [Week 21](weekly-reports/week-21.md) closed on 13 December with a tested
 summary provider, one measured live request and eight labeled development
-cases. [Week 22](weekly-reports/week-22-plan.md) starts with the suggestion
-schema and organization-scoped storage. See the [Month 6 plan](monthly-plans/month-06.md).
+cases. The [Week 22 report](weekly-reports/week-22.md) covers the first two
+manual classifications and the four-category vocabulary. The
+[weekly plan](weekly-reports/week-22-plan.md) continues with schema validation
+and organization-scoped storage. See the [Month 6 plan](monthly-plans/month-06.md).
 
 ## Month 5 completed
 

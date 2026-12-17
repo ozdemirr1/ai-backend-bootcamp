@@ -11,9 +11,9 @@ Production AI is the direction of the roadmap, not a claim of current readiness.
 [Week 21](weekly-reports/week-21.md) closed on 13 December with a tested
 summary provider, one measured live request and eight labeled development
 cases. The [Week 22 report](weekly-reports/week-22.md) covers two manual
-classifications, the Pydantic suggestion schema and offline Structured Outputs
-tests. The [weekly plan](weekly-reports/week-22-plan.md) continues with
-response failures and organization-scoped storage. See the
+classifications, the Pydantic suggestion schema and offline tests for refusals,
+incomplete responses and invalid output. The [weekly plan](weekly-reports/week-22-plan.md)
+continues with the Alembic migration and organization-scoped storage. See the
 [Month 6 plan](monthly-plans/month-06.md).
 
 ## Month 5 completed

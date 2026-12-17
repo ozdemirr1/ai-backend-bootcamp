@@ -1,6 +1,18 @@
 # Weekly Status
 
-## Current checkpoint — Week 22 Tuesday exercise completed on 18 December 2026
+## Current checkpoint — Week 22 Wednesday exercise completed on 18 December 2026
+
+Furkan reproduced nine selected adapter tests and explained exception order,
+stop reasons and which outputs qualify for storage. The
+[Week 22 report](weekly-reports/week-22.md) records the five offline cases and
+the [OpsDesk failure handling changes](https://github.com/ozdemirr1/opsdesk/commit/2766c40).
+
+Resume with the 17 December exercise in the [Week 22 plan](weekly-reports/week-22-plan.md).
+Design the suggestion table and Alembic migration. Verify the ticket and
+organization relationship by attempting a mismatched write on the guarded
+`opsdesk_product_test` database. Record the migration and schema check results.
+
+## Previous checkpoint — Week 22 Tuesday exercise completed on 18 December 2026
 
 Furkan wrote the suggestion schema and reproduced all 23 focused tests offline.
 He explained why an allowed priority can lack evidence. The

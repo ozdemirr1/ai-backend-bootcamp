@@ -107,3 +107,56 @@ A separate offline check with SDK 3.66.0 clarified when parsing can fail.
 The adapter checks both completion and the parsed result. A parsing exception
 can occur before either check runs. Tuesday's exercise is complete.
 [OpsDesk schema, adapter and tests](https://github.com/ozdemirr1/opsdesk/commit/ff60895)
+
+## 18 December 2026 · Wednesday exercise scheduled for 16 December
+
+Furkan classified all five refund examples correctly. He chose manual review
+for a refusal, token exhaustion, an invalid decision and a content-filter stop.
+He explained why repeating the same request with the same token budget can
+add latency and cost. A valid decision to request review counts as a successful
+suggestion even when a staff member must make the final decision.
+
+### Offline adapter experiment
+
+With OpenAI Python SDK 3.66.0, `text_format=TicketSuggestion` kept the strict
+request schema. Setting `parse_as=None` let the adapter inspect the stop reason
+before calling `TicketSuggestion.model_validate_json`. In a five-request
+simulation using an in-memory HTTP transport, only E returned a suggestion.
+
+| Case | Synthetic OpsDesk response | Observed result |
+| --- | --- | --- |
+| A | Completed with a refusal | `SuggestionRefused` |
+| B | JSON cut off at the output limit | `SuggestionTokenLimitExceeded` |
+| C | Completed with priority `super_urgent` | `SuggestionInvalidOutput` |
+| D | Valid JSON with an incomplete response due to content filtering | `SuggestionIncomplete` |
+| E | Completed with valid JSON and `needs_human_review=true` | `TicketSuggestion` |
+
+The focused suite passed **34 tests**. The non-integration run reported
+**971 passed, 330 deselected**. Ruff lint and formatting checks passed.
+The adapter exposes a fixed manual review message for each failure.
+
+### Independent run and closing review
+
+Furkan ran the selected adapter tests with Python 3.14.7 and pytest 9.1.1.
+His terminal reported **9 passed, 7 deselected in 0.49s**.
+
+```sh
+env -u OPENAI_API_KEY -u OPENAI_MODEL .venv/bin/python -m pytest -v \
+  tests/test_openai_suggestion_provider.py -k 'stop_reason or refusal or final_answer'
+```
+
+Furkan predicted both handler orders correctly. A separate run with the
+OpsDesk exceptions printed `Incomplete response` when the parent class came
+first and `Token limit exceeded` when the subclass came first. Python selects
+the first matching handler, so the specific handler must come first to
+preserve a distinct outcome for token exhaustion.
+
+He explained why checking completion first preserves the cause of truncated
+JSON and prevents valid-looking content from an incomplete response from
+becoming a suggestion. In the closing three-case exercise, he selected only
+the completed, validated suggestion with `needs_human_review=true` as eligible
+for future storage. The incomplete response and refusal produced no suggestion.
+
+Wednesday's exercise is complete. The next exercise covers the database
+relationship between a suggestion, its ticket and its organization.
+[OpsDesk adapter, exceptions and tests](https://github.com/ozdemirr1/opsdesk/commit/2766c40)

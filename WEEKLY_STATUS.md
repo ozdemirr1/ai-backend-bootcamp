@@ -1,6 +1,19 @@
 # Weekly Status
 
-## Current checkpoint — Week 22 Monday exercise completed on 16 December 2026
+## Current checkpoint — Week 22 Tuesday exercise completed on 18 December 2026
+
+Furkan wrote the suggestion schema and reproduced all 23 focused tests offline.
+He explained why an allowed priority can lack evidence. The
+[Week 22 report](weekly-reports/week-22.md) records the SDK parsing experiment
+and the [OpsDesk implementation](https://github.com/ozdemirr1/opsdesk/commit/ff60895).
+
+Resume with the 16 December exercise in the [Week 22 plan](weekly-reports/week-22-plan.md).
+Distinguish refusal, incomplete output, token-limit truncation and validation
+failure. A truncated response can raise during parsing before the adapter
+can inspect its status. Exercise these paths offline, verify zero successful
+suggestions and explain when to retry or request manual review.
+
+## Previous checkpoint — Week 22 Monday exercise completed on 16 December 2026
 
 Furkan labeled TR-002 and EN-001, corrected an unsupported filter diagnosis
 and explained why a valid priority can lack evidence. The

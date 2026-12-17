@@ -46,3 +46,64 @@ and 16 source quotations. The three fixture tests passed with
 
 Monday's manual review is complete. Tuesday's exercise starts with the
 [suggestion schema and validation tests](week-22-plan.md).
+
+## 17–18 December 2026 · Tuesday exercise scheduled for 15 December
+
+On 17 December, Furkan predicted all five refund validation outcomes and
+the effect of removing strict mode. The local Pydantic 2.13.5 run confirmed
+that the string `"true"` became a boolean only in the default mode. Five
+spaces met a five-character minimum until whitespace trimming was enabled.
+Both versions produced the same JSON Schema field definitions.
+
+On 18 December, Furkan wrote the five-field `TicketSuggestion` model. He
+explained how a default of `False` could hide a missing review flag and why
+the model should reuse `TicketPriority`. The backend verifies the organization
+and ticket and owns review status. Ticket lifecycle status is a separate concern.
+
+### Local verification
+
+The same TR-002 candidate went through `model_validate_json` with three
+priority values. `super_urgent` raised `literal_error`. Both `urgent` and
+`medium` passed validation. Only `medium` matched the development label.
+
+The OpenAI Python SDK 3.66.0 sent a strict JSON Schema to an in-memory HTTP
+transport. The test inspected the five required fields, both enums and the
+ban on extra properties. The SDK parsed the synthetic reply into a trimmed
+`TicketSuggestion`. A reply containing only spaces in the reason failed
+local validation. This run used synthetic responses throughout.
+
+From the OpsDesk checkout with Python 3.14.7, the two new modules passed
+**23 tests**. The full non-integration run included those tests and reported
+**960 passed, 330 deselected**. Ruff lint and format checks passed.
+
+```sh
+env -u OPENAI_API_KEY -u OPENAI_MODEL .venv/bin/python -B -m pytest -q -p no:cacheprovider tests/test_ticket_suggestion.py tests/test_openai_suggestion_provider.py
+env -u OPENAI_API_KEY -u OPENAI_MODEL .venv/bin/python -B -m pytest -q -p no:cacheprovider -m 'not integration'
+```
+
+### Closing review · 18 December
+
+Furkan independently ran both modules with `OPENAI_API_KEY` and `OPENAI_MODEL`
+unset. His terminal reported **23 passed in 0.49s** on Python 3.14.7 and
+pytest 9.1.1. He explained how `text_format=TicketSuggestion` supplies the
+request schema and how `output_parsed` exposes a validated object. He used
+the whitespace experiment to identify a local rule absent from the schema.
+
+For TR-002, Furkan identified `super_urgent` as an invalid enum value and
+`urgent` as a valid value with insufficient evidence. He would check the
+label and the source facts to evaluate the latter. He also explained that
+the synthetic replies exercise SDK integration. Measuring classification
+quality requires actual model outputs on labeled cases.
+
+A separate offline check with SDK 3.66.0 clarified when parsing can fail.
+
+| Synthetic response | Observed SDK result |
+| --- | --- |
+| Completed, empty output | `output_parsed` was `None` |
+| Incomplete, valid suggestion JSON | `output_parsed` contained a `TicketSuggestion` |
+| Completed, invalid priority | `responses.parse()` raised `ValidationError` with `literal_error` |
+| Incomplete, truncated JSON | `responses.parse()` raised `ValidationError` with `json_invalid` |
+
+The adapter checks both completion and the parsed result. A parsing exception
+can occur before either check runs. Tuesday's exercise is complete.
+[OpsDesk schema, adapter and tests](https://github.com/ozdemirr1/opsdesk/commit/ff60895)

@@ -160,3 +160,95 @@ for future storage. The incomplete response and refusal produced no suggestion.
 Wednesday's exercise is complete. The next exercise covers the database
 relationship between a suggestion, its ticket and its organization.
 [OpsDesk adapter, exceptions and tests](https://github.com/ozdemirr1/opsdesk/commit/2766c40)
+
+## 18 December 2026 · Thursday exercise scheduled for 17 December
+
+Furkan predicted all six organization and ticket combinations correctly.
+He identified the one mismatch that two independent foreign keys would allow.
+He also explained why a pending suggestion preserves the ticket priority
+and why a read still requires authorization and an organization-scoped query.
+
+The exercise used temporary tables after verifying the guarded
+`opsdesk_product_test` database and runner. Each insert ran in a savepoint.
+
+| Case | Organization | Ticket | Separate foreign keys | Composite foreign key |
+| --- | ---: | ---: | --- | --- |
+| A | 10 | 101 | Accepted | Accepted |
+| B | 10 | 103 | Accepted | Rejected (23503) |
+| C | 20 | 103 | Accepted | Accepted |
+| D | 20 | 999 | Rejected (23503) | Rejected (23503) |
+| E | 30 | 101 | Rejected (23503) | Rejected (23503) |
+| F | 10 | 102 | Accepted | Accepted |
+
+Deleting the referenced parent ticket under `ON DELETE RESTRICT` raised
+`RestrictViolation` (23001). After rollback, the temporary table lookup
+returned null.
+
+### Review metadata and migration
+
+Furkan wrote a check that requires both reviewer and timestamp for accepted
+and rejected rows and leaves both null while pending. He explained how unique
+job IDs allow repeated analysis of a ticket and why missing token counts stay
+null. The reviewer foreign key verifies the organization of the membership.
+The service must still check the reviewer's current role and active status.
+
+The guarded local test database started at `84c2f9a17d60`. The two existing
+notification revisions brought it to `b82026d00102`. Alembic reported no
+drift before generating the new revision. Revision `c92026d00103` added
+`ticket_suggestions` and its ticket history index. PostgreSQL reported
+19 columns, two composite foreign keys, a unique job ID and 11 checks.
+
+The data tests exercised all 12 combinations of review status, reviewer
+presence and timestamp presence. Only the three valid combinations passed
+the check. PostgreSQL rejected mismatched tickets and reviewers (23503),
+duplicate job IDs (23505) and inconsistent review fields (23514).
+Two separate jobs could propose a priority for the same ticket. Its current
+priority stayed medium after a pending urgent suggestion was inserted.
+
+The following commands ran sequentially with the guarded local test settings.
+
+```sh
+.venv/bin/python scripts/ci/run_postgresql.py schema
+.venv/bin/python scripts/ci/run_postgresql.py data
+```
+
+The schema suite passed **7 tests**, including a downgrade to the predecessor
+and restoration to head. The data suite passed **342 tests** with **10**
+isolated Redis tests skipped. Alembic reported no new upgrade operations.
+The separate non-integration run passed **971 tests**. Ruff lint and format
+checks passed.
+
+### Independent migration review and closing exercise
+
+Furkan ran the following commands and inspected the generated table, constraints,
+index and version update. The migration history showed a single head at
+`c92026d00103`, immediately after `b82026d00102`.
+
+```sh
+.venv/bin/python -m alembic heads
+.venv/bin/python -m alembic history
+.venv/bin/python -m alembic upgrade b82026d00102:c92026d00103 --sql
+```
+
+The last command printed SQL offline. The guarded schema run above verified
+the applied migration. Furkan distinguished the source heads, the connected
+database revision (`current`) and the changes Alembic can detect through
+autogeneration (`check`). A query referencing an unmigrated column can fail
+with `UndefinedColumn`.
+
+Two follow-up experiments on the guarded database refined the closing answers.
+
+- With a hypothetical null review status, the review expression returned
+  unknown when the reviewer and timestamp were both absent or both present.
+  It returned false when only one was present. The column's `NOT NULL`
+  constraint closes the gap because a check accepts unknown.
+- Two transactions attempted the same job UUID. PostgreSQL reported that
+  the second writer was waiting for the first. Rolling back the first let the
+  second insert succeed. Both transactions were rolled back and the synthetic
+  rows were absent afterward. A separate test observed 23505 for a duplicate
+  of a committed job. Furkan explained why this limits stored rows per job
+  while duplicate provider calls can still incur costs.
+
+Furkan separated backend authorization from database referential integrity.
+Thursday's exercise is complete. Friday starts with the scoped repository
+and transaction owner. [OpsDesk model, migration and tests](https://github.com/ozdemirr1/opsdesk/commit/178bd4d)

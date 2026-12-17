@@ -1,6 +1,18 @@
 # Weekly Status
 
-## Current checkpoint — Week 22 Wednesday exercise completed on 18 December 2026
+## Current checkpoint — Week 22 Thursday exercise completed on 18 December 2026
+
+Furkan reviewed the generated SQL and explained the review check, job
+uniqueness and organization boundaries. The guarded test database reached
+`c92026d00103`. See the [Week 22 report](weekly-reports/week-22.md) and
+[OpsDesk migration and tests](https://github.com/ozdemirr1/opsdesk/commit/178bd4d).
+
+Resume with the 18 December exercise in the [Week 22 plan](weekly-reports/week-22-plan.md).
+Use the synchronous repository and service to store a pending suggestion.
+Read it by organization and ticket, reject access across organizations,
+force a write failure and verify rollback and the original ticket priority.
+
+## Previous checkpoint — Week 22 Wednesday exercise completed on 18 December 2026
 
 Furkan reproduced nine selected adapter tests and explained exception order,
 stop reasons and which outputs qualify for storage. The

@@ -12,8 +12,9 @@ Production AI is the direction of the roadmap, not a claim of current readiness.
 summary provider, one measured live request and eight labeled development
 cases. The [Week 22 report](weekly-reports/week-22.md) covers two manual
 classifications, the Pydantic suggestion schema and offline tests for refusals,
-incomplete responses and invalid output. The [weekly plan](weekly-reports/week-22-plan.md)
-continues with the Alembic migration and organization-scoped storage. See the
+incomplete responses and invalid output. It also records the guarded PostgreSQL
+migration and organization consistency checks. The [weekly plan](weekly-reports/week-22-plan.md)
+continues with scoped reads, pending suggestions and rollback tests. See the
 [Month 6 plan](monthly-plans/month-06.md).
 
 ## Month 5 completed

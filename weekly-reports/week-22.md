@@ -252,3 +252,64 @@ Two follow-up experiments on the guarded database refined the closing answers.
 Furkan separated backend authorization from database referential integrity.
 Thursday's exercise is complete. Friday starts with the scoped repository
 and transaction owner. [OpsDesk model, migration and tests](https://github.com/ozdemirr1/opsdesk/commit/178bd4d)
+
+## 20 December 2026 · Friday exercise scheduled for 18 December
+
+Furkan predicted all six transaction outcomes in the price proposal exercise.
+He mapped the 19 storage fields to their sources, drafted the repository
+protocol and explained seven authorization decisions. In the
+[OpsDesk implementation](https://github.com/ozdemirr1/opsdesk/commit/b0ad790e6e3f0a60bdc06deb523180f64cade5fa),
+the service owns commit and rollback. The repository flushes the insert and
+checks active staff visibility in the same query as the organization, ticket
+and suggestion IDs.
+
+### What the PostgreSQL tests demonstrated
+
+| Experiment | Observed result |
+| --- | --- |
+| Save an urgent suggestion with `needs_human_review=false` | A fresh session read a pending row with no reviewer or review time. The ticket remained medium and all its fields matched the original. |
+| Change the ticket or organization in the read, use an outsider or revoke staff access | The query returned no suggestion. Revoked membership also prevented a subsequent save. |
+| Change medium to high, then repeat with a change back to medium | Both saves raised `StaleSuggestionError`. No suggestion persisted. The intervening staff changes remained in place. |
+| Raise an application error after flush and before commit | The writing transaction could see the inserted row. The service rolled back before session close. An independent session found no suggestion and an unchanged ticket. |
+| Reuse a committed job UUID | PostgreSQL rejected the duplicate with 23505. The original suggestion survived and the same session could read it after rollback. |
+
+### Independent run and closing review
+
+Furkan ran the following command locally on macOS with Python 3.14.7.
+All **13 tests passed** in 0.11 seconds.
+
+```sh
+env -u OPENAI_API_KEY -u OPENAI_MODEL .venv/bin/python -m pytest -v tests/test_ticket_suggestion_service.py
+```
+
+He identified the ABA problem in the return to medium. Here the priority
+operation also changes `updated_at`, so the full ticket snapshot detects the
+intervening update. The snapshot covers the ticket row. Comments are separate.
+He explained why `prepare()` releases locks before the provider request and
+why `save_pending()` rechecks access and ticket state after that gap.
+
+The two failures exercise different rollback paths. SQLAlchemy rolls back
+the database transaction on a failed flush. An explicit session rollback
+restores the session for reuse. When application code fails after a successful
+flush, the service rolls back the still-open transaction.
+
+In his interview answer, Furkan kept model output separate from trusted
+identifiers and review decisions. A false uncertainty flag grants no approval.
+The job UUID limits stored suggestions per job. A worker and staff review
+actions remain Week 23 work.
+
+### Verification
+
+```sh
+env -u OPENAI_API_KEY -u OPENAI_MODEL .venv/bin/python -m pytest -q -m "not integration"
+.venv/bin/python scripts/ci/run_postgresql.py data
+```
+
+The first run passed **984 tests**, including the 13 above. The guarded
+`opsdesk_product_test` run passed **350 tests** and skipped **10** isolated
+Redis tests. Alembic detected no new upgrade operations. Ruff lint and
+format checks passed. A focused rerun of 85 tests also passed. These tests
+used synthetic provider data. The caller supplied run metadata separately.
+
+Saturday starts with the eight development cases. Add 22 cases and reserve
+the final evaluation IDs before comparing prompts on the development split.

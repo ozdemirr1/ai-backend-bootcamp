@@ -1,6 +1,20 @@
 # Weekly Status
 
-## Current checkpoint — Week 22 Thursday exercise completed on 18 December 2026
+## Current checkpoint — Week 22 Friday exercise completed on 20 December 2026
+
+Furkan reproduced 13 service tests and explained the priority change from
+medium to high and back, renewed access checks and rollback after a flush.
+The [Week 22 report](weekly-reports/week-22.md) links the
+[OpsDesk service and tests](https://github.com/ozdemirr1/opsdesk/commit/b0ad790e6e3f0a60bdc06deb523180f64cade5fa).
+The pending suggestion left the ticket unchanged.
+
+Resume with the 19 December Saturday exercise in the [Week 22 plan](weekly-reports/week-22-plan.md).
+Review the eight development cases in OpsDesk's `evals/ticket_summaries/v1.json`.
+Add 22 labeled cases for a total of 30 across six primary groups. Assign
+development and held-out IDs before comparing the two prompts. Compare only
+the development cases and record both improvements and regressions.
+
+## Previous checkpoint — Week 22 Thursday exercise completed on 18 December 2026
 
 Furkan reviewed the generated SQL and explained the review check, job
 uniqueness and organization boundaries. The guarded test database reached

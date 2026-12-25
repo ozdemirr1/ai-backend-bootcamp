@@ -313,3 +313,93 @@ used synthetic provider data. The caller supplied run metadata separately.
 
 Saturday starts with the eight development cases. Add 22 cases and reserve
 the final evaluation IDs before comparing prompts on the development split.
+
+## 25 December 2026 · Saturday exercise scheduled for 19 December
+
+### Dataset and scoring
+
+The [OpsDesk comparison](https://github.com/ozdemirr1/opsdesk/commit/e016378cf78a8033f411721fdfd7429f960e6407)
+preserved eight original cases and added 22. The checker found 75 verbatim
+source quotations. The split was fixed before prompt comparison. Each language
+has 12 development cases and three reserved cases.
+
+| Split | Routine | Critical | Ambiguous | Long | Misleading | Language | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Development | 9 | 4 | 4 | 2 | 4 | 1 | 24 |
+| Held-out | 1 | 1 | 1 | 1 | 1 | 1 | 6 |
+
+Furkan labeled examples, separated unsupported claims from evidence and
+implemented priority scoring. In his eight-case exercise, coverage was 7/8,
+accuracy 4/8 and urgent precision and recall both 2/3. He explained why
+missing predictions count against accuracy and why precision is undefined
+when there are no positive predictions. With two missing urgent predictions,
+recall is zero.
+
+Furkan reproduced the preview and 15 initial offline tests on macOS with
+Python 3.14.7. A scripted SDK test kept priority accuracy at 10/24 by fixing
+EN-001 and breaking TR-001. He explained the different costs of these errors.
+After adding local measurement and review support, 62 focused tests and the
+full 1,009-test non-integration suite passed. Ruff checks passed.
+
+```sh
+.venv/bin/python scripts/check_summary_cases.py evals/ticket_summaries/v2.json
+.venv/bin/python scripts/evaluate_suggestions.py
+env -u OPENAI_API_KEY -u OPENAI_MODEL .venv/bin/python -m pytest -q tests/test_suggestion_evaluation.py
+```
+
+### Live development comparison
+
+Furkan ran the following command once with credentials supplied locally.
+Both versions returned `gpt-5.4-mini-2026-03-17` for all 24 tickets. The
+runner used a 1,024-token output limit and zero SDK retries. It sent only
+ticket text as case input. The six held-out cases received no requests.
+
+```sh
+OPENAI_MODEL=gpt-5.4-mini .venv/bin/python scripts/evaluate_suggestions.py --live --max-calls 48 --save-local
+```
+
+| Measure | V1 | V2 |
+| --- | ---: | ---: |
+| Valid responses | 24/24 | 24/24 |
+| Priority | 19/24 (79.17%) | 21/24 (87.50%) |
+| Category | 23/24 (95.83%) | 22/24 (91.67%) |
+| Human-review flag | 21/24 (87.50%) | 19/24 (79.17%) |
+| All three labels correct together | 15/24 | 16/24 |
+| Urgent precision | 5/5 (100%) | 6/7 (85.71%) |
+| Urgent recall | 5/6 (83.33%) | 6/6 (100%) |
+| Mean request and validation time | 1,415.6 ms | 1,345.7 ms |
+| p95 request and validation time | 3,172 ms | 1,723 ms |
+| Input / output tokens | 6,384 / 2,896 | 8,160 / 3,288 |
+| Estimated total cost | $0.017820 | $0.020916 |
+
+The six expected urgent cases include EN-009 and EN-011 from other scenario
+groups. All 48 attempts had usage data and zero cached input tokens. Using
+the [GPT-5.4 mini standard text prices](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
+checked on 25 December 2026 ($0.75 per million input tokens and $4.50 per
+million output tokens), the estimated total was $0.038736. The estimate
+per ticket rose from $0.0007425 to $0.0008715, up 17.37%. Billing may differ.
+The nearest-rank p95 is the 23rd ordered observation out of 24. Each ticket
+ran once per prompt with V1 first, so the lower V2 latency needs replication.
+
+### Changes and manual review
+
+- **Priority.** V2 fixed TR-003 (high to urgent), TR-009 (high to medium)
+  and EN-010 (medium to low). It raised EN-005 from high to urgent. The only
+  agent on duty was blocked. Colleagues could sign in but were off duty.
+  This boundary case deserves review before changing the priority rubric.
+  TR-001 and TR-004 remained medium against low labels.
+- **Category.** TR-006 regressed from account preferences to ticket management.
+  TR-010 changed from ticket management to notifications. Both missed the
+  active signature preference request.
+- **Review.** V2 added unnecessary review flags to EN-001 and TR-004.
+  Both versions missed the review flag on TR-002 and added it on EN-005
+  and TR-007.
+- **Four paired text samples.** On EN-005, V2 returned Spanish text for an
+  English ticket. On TR-010, V2 spent most of the summary on resolved history
+  and ended mid-word at 500 characters. Its response passed validation and
+  reported 222 output tokens. Both versions preserved the outage evidence on
+  EN-011 and the unclicked action and Turkish interface labels on EN-012.
+
+The measured priority gain makes V2 a candidate for further development.
+V1 remains the product default. The final evaluation stays separate until
+the model, prompt and dataset are frozen. Local responses remain outside Git.

@@ -14,9 +14,10 @@ cases. The [Week 22 report](weekly-reports/week-22.md) covers two manual
 classifications, the Pydantic suggestion schema and offline tests for refusals,
 incomplete responses and invalid output. It also records the PostgreSQL
 migration, staff access checks and a rollback experiment. Saving a pending
-suggestion preserved the ticket's priority. The [weekly plan](weekly-reports/week-22-plan.md)
-continues with 30 labeled cases and a comparison of two prompts on the
-development split. See the
+suggestion preserved the ticket's priority. In a live comparison on 24
+development tickets, V2 caught all six urgent cases and raised one false
+alarm. Six final cases remain reserved. The [weekly plan](weekly-reports/week-22-plan.md)
+continues with the storage and rejection demonstration. See the
 [Month 6 plan](monthly-plans/month-06.md).
 
 ## Month 5 completed

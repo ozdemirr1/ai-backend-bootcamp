@@ -1,6 +1,21 @@
 # Weekly Status
 
-## Current checkpoint — Week 22 Friday exercise completed on 20 December 2026
+## Current checkpoint — Week 22 Saturday live comparison recorded on 25 December 2026
+
+Furkan ran both prompts on the same 24 development tickets. All 48 responses
+passed validation. Six held-out tickets remain reserved. V2 caught all six
+urgent cases but lost accuracy on category and human review. The product
+still defaults to V1. See the [Week 22 report](weekly-reports/week-22.md)
+and [OpsDesk comparison](https://github.com/ozdemirr1/opsdesk/commit/e016378cf78a8033f411721fdfd7429f960e6407).
+
+Finish the Saturday interpretation with EN-005 and TR-010. Then resume the
+20 December Sunday exercise in the [Week 22 plan](weekly-reports/week-22-plan.md).
+Show one pending suggestion under the correct organization and ticket and one
+invalid model output rejected before storage. Verify the ticket priority in
+both paths. Sketch job states separately from review states. Staff decisions
+remain Week 23 work.
+
+## Previous checkpoint — Week 22 Friday exercise completed on 20 December 2026
 
 Furkan reproduced 13 service tests and explained the priority change from
 medium to high and back, renewed access checks and rollback after a flush.

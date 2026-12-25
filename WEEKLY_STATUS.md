@@ -1,6 +1,6 @@
 # Weekly Status
 
-## Current checkpoint — Week 22 Saturday live comparison recorded on 25 December 2026
+## Current checkpoint — Week 22 Saturday exercise completed on 25 December 2026
 
 Furkan ran both prompts on the same 24 development tickets. All 48 responses
 passed validation. Six held-out tickets remain reserved. V2 caught all six
@@ -8,8 +8,11 @@ urgent cases but lost accuracy on category and human review. The product
 still defaults to V1. See the [Week 22 report](weekly-reports/week-22.md)
 and [OpsDesk comparison](https://github.com/ozdemirr1/opsdesk/commit/e016378cf78a8033f411721fdfd7429f960e6407).
 
-Finish the Saturday interpretation with EN-005 and TR-010. Then resume the
-20 December Sunday exercise in the [Week 22 plan](weekly-reports/week-22-plan.md).
+Furkan recommended developing V3 on development cases before a final
+evaluation. He proposed language and sentence checks after reviewing EN-005
+and TR-010. V3 remains a proposal.
+
+Resume the 20 December Sunday exercise in the [Week 22 plan](weekly-reports/week-22-plan.md).
 Show one pending suggestion under the correct organization and ticket and one
 invalid model output rejected before storage. Verify the ticket priority in
 both paths. Sketch job states separately from review states. Staff decisions

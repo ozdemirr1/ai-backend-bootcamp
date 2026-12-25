@@ -403,3 +403,34 @@ ran once per prompt with V1 first, so the lower V2 latency needs replication.
 The measured priority gain makes V2 a candidate for further development.
 V1 remains the product default. The final evaluation stays separate until
 the model, prompt and dataset are frozen. Local responses remain outside Git.
+
+### Saturday closing review
+
+Furkan recommended keeping V1 as the default while developing a V3 candidate.
+V2 detected all six urgent tickets, but only one additional ticket matched
+all three labels. He weighed the category and review regressions, the two
+text defects and the 17.37% higher estimated cost per ticket. He reserved
+the held-out cases for the final evaluation. No V3 run or deployment took place.
+
+He proposed the following checks for the next development iteration.
+
+- **TR-010.** The adapter checks completion before Pydantic validates the
+  five fields. A 500-character string can pass validation and end mid-word.
+  The cause of that ending is unknown. Ask for two or three short sentences
+  and flag possible truncation for inspection. A length or punctuation
+  warning alone cannot establish a defect.
+- **EN-005 and EN-012.** Check the summary and reason separately against
+  the expected language. Include Spanish or an unknown-language outcome
+  so the detector can identify an unexpected language. Mask known UI labels
+  only for language detection and check their spelling in the original output.
+  Route uncertain detections to manual review and report their count.
+
+The local timing records show why repeated comparisons matter. V2 was
+faster on 14 of 24 paired tickets. TR-010 took 3,172 ms on V1 and 1,438 ms
+on V2. As a sensitivity check, omitting this pair alone would change the
+means to 1,339.3 and 1,341.7 ms respectively. The published figures above
+include all 24 pairs. The timings cannot identify a queueing delay. Furkan
+proposed repeated measurements with randomized prompt order within pairs.
+
+The final evaluation test file passed all 18 tests locally after the
+measurement changes. Saturday's exercise is complete.

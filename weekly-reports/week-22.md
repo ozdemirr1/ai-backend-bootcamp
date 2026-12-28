@@ -549,3 +549,36 @@ preserved the current ticket on success and failure. The live development
 comparison exposed a trade-off between urgent recall and review accuracy.
 The six held-out cases remain reserved. Background jobs, staff decisions
 and the React controls are still planned.
+
+### Final review and handoff
+
+Furkan completed the six closing questions on 28 December. His interview
+answer followed a suggestion from the provider response to a staff decision.
+
+| Topic | Evidence from the review |
+| --- | --- |
+| Output quality | EN-005 switched to Spanish and TR-010 ended mid-word. Both passed validation. The 500-character length alone cannot establish why the text ended there. |
+| Transactions | Release locks during the provider request. Before saving, recheck access, the ticket state and the full snapshot, including `updated_at`. |
+| Tenant isolation | Authorization determines who may act. Scoped queries limit which records are reachable. Composite foreign keys enforce matching organization and resource IDs on writes. |
+| Prompt selection | Keep V1 as the default. Compare future candidates on development labels, regressions, text quality, cost and repeated timings with randomized order. |
+| Staff review | A pending row preserves the ticket. The proposed acceptance transaction must record the reviewer and time together with the priority change after checking freshness. |
+| Interview answer | Connect failure handling and pending storage to measurable model quality. Explain which guarantees apply to a stored row and which require separate tests. |
+
+**Interview clarification.** A unique `job_id` permits at most one stored
+suggestion per job. Two workers could both call the provider before either
+tries to insert. In Week 23, count provider requests and committed rows
+separately when testing repeat delivery.
+
+**Evaluation schedule.** The current six reserved cases were set aside in
+Week 22. [Week 24](week-24-plan.md) calls for freezing the dataset, model
+and chosen prompt before the final held-out run. Include response coverage
+and review-flag accuracy alongside priority, category and urgent-case metrics.
+
+**Publication.** On 28 December, [OpsDesk PR #59](https://github.com/ozdemirr1/opsdesk/pull/59)
+passed all reported checks at `3ba6dd9` across backend, frontend, Docker,
+PostgreSQL, Redis and worker workflows. [Bootcamp PR #25](https://github.com/ozdemirr1/ai-backend-bootcamp/pull/25)
+contains the learning evidence. Both PRs were open drafts at the checkpoint.
+
+**Next exercise.** In [Week 23](week-23-plan.md), trace a repeated request
+ID. Before returning HTTP 202, verify that the analysis job and its outbox
+record committed together. Inspect both from a new database session.

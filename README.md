@@ -8,18 +8,21 @@ Production AI is the direction of the roadmap, not a claim of current readiness.
 
 ## Month 6 · AI-assisted ticket review
 
-[Week 21](weekly-reports/week-21.md) closed on 13 December with a tested
-summary provider, one measured live request and eight labeled development
-cases. The [Week 22 report](weekly-reports/week-22.md) covers two manual
-classifications, the Pydantic suggestion schema and offline tests for refusals,
-incomplete responses and invalid output. It also records the PostgreSQL
-migration, staff access checks and a rollback experiment. Saving a pending
-suggestion preserved the ticket's priority. In a live comparison on 24
-development tickets, V2 caught all six urgent cases and raised one false
-alarm. Six final cases remain reserved. The [Sunday demonstration](weekly-reports/week-22.md#predictions-and-integration-evidence)
-verified pending storage, invalid output rejection and rollback with
-simulated HTTP replies and PostgreSQL. The [Week 23 plan](weekly-reports/week-23-plan.md)
-covers background processing and staff decisions. See the [Month 6 plan](monthly-plans/month-06.md).
+[Week 21](weekly-reports/week-21.md) introduced a tested summary provider and
+eight development tickets. The [Week 22 review](weekly-reports/week-22.md#final-review-and-handoff)
+closed on 28 December. In [ten integration scenarios](weekly-reports/week-22.md#predictions-and-integration-evidence),
+the Responses SDK processed simulated HTTP replies against real PostgreSQL
+storage. Valid suggestions stayed pending, invalid outputs produced no
+suggestion and every ticket kept its priority.
+
+In a separate [live comparison](weekly-reports/week-22.md#live-development-comparison)
+on 24 development tickets, V2 caught all six urgent cases and raised one
+false alarm. Category and review accuracy declined. V1 remains the default,
+and six cases remain reserved for final evaluation.
+
+[Week 23](weekly-reports/week-23-plan.md) starts with the analysis request
+and its outbox record, then adds background processing and staff decisions.
+See the [Month 6 plan](monthly-plans/month-06.md).
 
 ## Month 5 completed
 

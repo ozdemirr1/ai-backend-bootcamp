@@ -1,6 +1,6 @@
 # Weekly Status
 
-## Current checkpoint — Week 22 Sunday review in progress on 28 December 2026
+## Current checkpoint — Week 22 learning review completed on 28 December 2026
 
 The [Sunday demonstration](weekly-reports/week-22.md#predictions-and-integration-evidence)
 passed all ten scenarios with the real SDK, simulated HTTP replies and
@@ -8,11 +8,18 @@ PostgreSQL. Valid suggestions stayed pending. Invalid output produced no
 row, and a post-flush error rolled back. Every ticket kept its priority.
 See [OpsDesk PR #59](https://github.com/ozdemirr1/opsdesk/pull/59).
 
-Furkan sketched the analysis job and staff review separately. The
-[Week 22 report](weekly-reports/week-22.md#job-and-review-lifecycles-proposed-for-week-23)
-records the eight predictions and two transaction tests to carry forward.
-Finish the short closing review and check both weekly PRs before starting
-the [Week 23 request and outbox design](weekly-reports/week-23-plan.md).
+Furkan completed the [six closing questions](weekly-reports/week-22.md#final-review-and-handoff)
+and sketched analysis jobs and staff decisions separately. All reported
+OpsDesk checks passed at `3ba6dd9`. OpsDesk PR #59 and [Bootcamp PR #25](https://github.com/ozdemirr1/ai-backend-bootcamp/pull/25)
+were open drafts at this checkpoint. Confirm the merge status before
+branching from main.
+
+Start [Week 23 Monday](weekly-reports/week-23-plan.md) with a small example
+of a repeated request. Design the analysis request, status and decision
+contracts, including access checks and quotas. Show what must survive a
+restart after HTTP 202 by reading the job and outbox record from a new
+session. Test a repeated request ID. Later, count provider calls separately
+from saved suggestions. Keep the six held-out cases reserved for Week 24.
 
 ## Previous checkpoint — Week 22 Saturday exercise completed on 25 December 2026
 

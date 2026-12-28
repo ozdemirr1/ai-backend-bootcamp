@@ -1,6 +1,109 @@
 # Weekly Status
 
-## Current checkpoint — Week 21 learning closed on 13 December 2026
+## Current checkpoint — Week 22 learning review completed on 28 December 2026
+
+The [Sunday demonstration](weekly-reports/week-22.md#predictions-and-integration-evidence)
+passed all ten scenarios with the real SDK, simulated HTTP replies and
+PostgreSQL. Valid suggestions stayed pending. Invalid output produced no
+row, and a post-flush error rolled back. Every ticket kept its priority.
+See [OpsDesk PR #59](https://github.com/ozdemirr1/opsdesk/pull/59).
+
+Furkan completed the [six closing questions](weekly-reports/week-22.md#final-review-and-handoff)
+and sketched analysis jobs and staff decisions separately. All reported
+OpsDesk checks passed at `3ba6dd9`. OpsDesk PR #59 and [Bootcamp PR #25](https://github.com/ozdemirr1/ai-backend-bootcamp/pull/25)
+were open drafts at this checkpoint. Confirm the merge status before
+branching from main.
+
+Start [Week 23 Monday](weekly-reports/week-23-plan.md) with a small example
+of a repeated request. Design the analysis request, status and decision
+contracts, including access checks and quotas. Show what must survive a
+restart after HTTP 202 by reading the job and outbox record from a new
+session. Test a repeated request ID. Later, count provider calls separately
+from saved suggestions. Keep the six held-out cases reserved for Week 24.
+
+## Previous checkpoint — Week 22 Saturday exercise completed on 25 December 2026
+
+Furkan ran both prompts on the same 24 development tickets. All 48 responses
+passed validation. Six held-out tickets remain reserved. V2 caught all six
+urgent cases but lost accuracy on category and human review. The product
+still defaults to V1. See the [Week 22 report](weekly-reports/week-22.md)
+and [OpsDesk comparison](https://github.com/ozdemirr1/opsdesk/commit/e016378cf78a8033f411721fdfd7429f960e6407).
+
+Furkan recommended developing V3 on development cases before a final
+evaluation. He proposed language and sentence checks after reviewing EN-005
+and TR-010. V3 remains a proposal.
+
+Resume the 20 December Sunday exercise in the [Week 22 plan](weekly-reports/week-22-plan.md).
+Show one pending suggestion under the correct organization and ticket and one
+invalid model output rejected before storage. Verify the ticket priority in
+both paths. Sketch job states separately from review states. Staff decisions
+remain Week 23 work.
+
+## Previous checkpoint — Week 22 Friday exercise completed on 20 December 2026
+
+Furkan reproduced 13 service tests and explained the priority change from
+medium to high and back, renewed access checks and rollback after a flush.
+The [Week 22 report](weekly-reports/week-22.md) links the
+[OpsDesk service and tests](https://github.com/ozdemirr1/opsdesk/commit/b0ad790e6e3f0a60bdc06deb523180f64cade5fa).
+The pending suggestion left the ticket unchanged.
+
+Resume with the 19 December Saturday exercise in the [Week 22 plan](weekly-reports/week-22-plan.md).
+Review the eight development cases in OpsDesk's `evals/ticket_summaries/v1.json`.
+Add 22 labeled cases for a total of 30 across six primary groups. Assign
+development and held-out IDs before comparing the two prompts. Compare only
+the development cases and record both improvements and regressions.
+
+## Previous checkpoint — Week 22 Thursday exercise completed on 18 December 2026
+
+Furkan reviewed the generated SQL and explained the review check, job
+uniqueness and organization boundaries. The guarded test database reached
+`c92026d00103`. See the [Week 22 report](weekly-reports/week-22.md) and
+[OpsDesk migration and tests](https://github.com/ozdemirr1/opsdesk/commit/178bd4d).
+
+Resume with the 18 December exercise in the [Week 22 plan](weekly-reports/week-22-plan.md).
+Use the synchronous repository and service to store a pending suggestion.
+Read it by organization and ticket, reject access across organizations,
+force a write failure and verify rollback and the original ticket priority.
+
+## Previous checkpoint — Week 22 Wednesday exercise completed on 18 December 2026
+
+Furkan reproduced nine selected adapter tests and explained exception order,
+stop reasons and which outputs qualify for storage. The
+[Week 22 report](weekly-reports/week-22.md) records the five offline cases and
+the [OpsDesk failure handling changes](https://github.com/ozdemirr1/opsdesk/commit/2766c40).
+
+Resume with the 17 December exercise in the [Week 22 plan](weekly-reports/week-22-plan.md).
+Design the suggestion table and Alembic migration. Verify the ticket and
+organization relationship by attempting a mismatched write on the guarded
+`opsdesk_product_test` database. Record the migration and schema check results.
+
+## Previous checkpoint — Week 22 Tuesday exercise completed on 18 December 2026
+
+Furkan wrote the suggestion schema and reproduced all 23 focused tests offline.
+He explained why an allowed priority can lack evidence. The
+[Week 22 report](weekly-reports/week-22.md) records the SDK parsing experiment
+and the [OpsDesk implementation](https://github.com/ozdemirr1/opsdesk/commit/ff60895).
+
+Resume with the 16 December exercise in the [Week 22 plan](weekly-reports/week-22-plan.md).
+Distinguish refusal, incomplete output, token-limit truncation and validation
+failure. A truncated response can raise during parsing before the adapter
+can inspect its status. Exercise these paths offline, verify zero successful
+suggestions and explain when to retry or request manual review.
+
+## Previous checkpoint — Week 22 Monday exercise completed on 16 December 2026
+
+Furkan labeled TR-002 and EN-001, corrected an unsupported filter diagnosis
+and explained why a valid priority can lack evidence. The
+[Week 22 report](weekly-reports/week-22.md) links the
+[OpsDesk suggestion contract](https://github.com/ozdemirr1/opsdesk/commit/d107f1b)
+and records the offline checks.
+
+Resume with the 15 December exercise in the [Week 22 plan](weekly-reports/week-22-plan.md).
+Define the Pydantic schema for Responses API Structured Outputs. Test an
+unknown field, overlong text and an invalid priority. Compare that failure
+with an allowed `urgent` suggestion for TR-002 and check the evidence.
+
+## Previous checkpoint — Week 21 learning closed on 13 December 2026
 
 Furkan reproduced the successful retry and exhausted retry without an API key,
 explained the provider boundary and drafted a five-field suggestion for TR-002.

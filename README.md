@@ -16,9 +16,10 @@ incomplete responses and invalid output. It also records the PostgreSQL
 migration, staff access checks and a rollback experiment. Saving a pending
 suggestion preserved the ticket's priority. In a live comparison on 24
 development tickets, V2 caught all six urgent cases and raised one false
-alarm. Six final cases remain reserved. The [weekly plan](weekly-reports/week-22-plan.md)
-continues with the storage and rejection demonstration. See the
-[Month 6 plan](monthly-plans/month-06.md).
+alarm. Six final cases remain reserved. The [Sunday demonstration](weekly-reports/week-22.md#predictions-and-integration-evidence)
+verified pending storage, invalid output rejection and rollback with
+simulated HTTP replies and PostgreSQL. The [Week 23 plan](weekly-reports/week-23-plan.md)
+covers background processing and staff decisions. See the [Month 6 plan](monthly-plans/month-06.md).
 
 ## Month 5 completed
 

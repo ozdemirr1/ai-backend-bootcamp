@@ -434,3 +434,118 @@ proposed repeated measurements with randomized prompt order within pairs.
 
 The final evaluation test file passed all 18 tests locally after the
 measurement changes. Saturday's exercise is complete.
+
+## 28 December 2026 · Sunday exercise scheduled for 20 December
+
+[OpsDesk PR #59](https://github.com/ozdemirr1/opsdesk/pull/59) ·
+[Workflow and integration tests](https://github.com/ozdemirr1/opsdesk/commit/3ba6dd9fd7a6f9ef272b931e6f759742f3e5dd3f) ·
+[Suggestion contract and review policy](https://github.com/ozdemirr1/opsdesk/blob/3ba6dd9fd7a6f9ef272b931e6f759742f3e5dd3f/docs/ticket-suggestions.md)
+
+### Predictions and integration evidence
+
+Furkan predicted the write outcome, review state and final ticket priority
+correctly for all ten cases. He distinguished a provider refusal from a
+staff rejection and explained why access checks must precede the request.
+
+The local run used the Responses SDK with synthetic HTTP replies and a real
+PostgreSQL database. The HTTP handler verified that the writer had released
+its transaction. A fresh session checked the stored suggestion and compared
+the tickets with their original values before fixture cleanup. Each case
+ran in isolation. Counts below are per case.
+
+| Case | Mock requests | Suggestions flushed | Suggestions committed | Result | Ticket priority |
+| --- | ---: | ---: | ---: | --- | --- |
+| A | 1 | 1 | 1 | Pending, urgent proposed, review flag false | medium |
+| B | 1 | 1 | 1 | Pending, high proposed, review flag true | medium |
+| C | 1 | 0 | 0 | Invalid priority rejected by the adapter | medium |
+| D, E, F | 0 | 0 | 0 | Customer, external actor or inactive membership denied | medium |
+| G | 0 | 0 | 0 | Closed ticket blocked | low |
+| H | 1 | 0 | 0 | Provider refused | medium |
+| I | 1 | 1 | 0 | Application error after flush, successful rollback | medium |
+| J | 1 | 1 | 1 | Pending in the second organization, low proposed | high |
+
+In A, B and J the review time and reviewer stayed null. Authorized staff
+could retrieve the suggestion under its organization and ticket. A user
+from the other organization received no suggestion. Every ticket retained
+its priority, status and update timestamp.
+
+Run these commands from OpsDesk with the restricted test role and the
+disposable local `opsdesk_product_test` database configured. The data suite
+clears test tables. Run it alone.
+
+```sh
+env -u OPENAI_API_KEY -u OPENAI_MODEL PYTEST_ADDOPTS="-vv -s -k test_suggestion_workflow" .venv/bin/python scripts/ci/run_postgresql.py data
+env -u OPENAI_API_KEY -u OPENAI_MODEL .venv/bin/pytest -p no:cacheprovider -q -m "not integration" --tb=short
+env -u OPENAI_API_KEY -u OPENAI_MODEL .venv/bin/python scripts/ci/run_postgresql.py data
+```
+
+The focused run passed 10 tests. The full PostgreSQL data suite included
+those cases and reported 360 passed and 10 skipped. The non-integration
+suite passed 1,009 tests. Alembic reported no new upgrade operations at
+`c92026d00103`. The run made zero live provider calls.
+
+### Job and review lifecycles proposed for Week 23
+
+Furkan drew two separate state diagrams. The synchronous workflow above
+ends at pending storage. These sketches describe how a future worker and
+staff review should behave.
+
+**Analysis job**
+
+```text
+queued ──▶ running ──▶ completed
+               │
+               └──▶ failed
+```
+
+**Staff review**
+
+```text
+pending ──▶ accepted
+   │
+   └──▶ rejected
+```
+
+The exercise starts with a medium-priority ticket and an urgent proposal.
+Each failure assumes the attempt is final. An empty review column means
+there is no suggestion row.
+
+| Scenario | Job | Review | Ticket priority |
+| --- | --- | --- | --- |
+| A. Request queued | queued | — | medium |
+| B. Worker starts | running | — | medium |
+| C. Valid suggestion committed | completed | pending | medium |
+| D. Provider refusal | failed | — | medium |
+| E. Invalid `super_urgent` priority | failed | — | medium |
+| F. Insert rolled back and failure recorded | failed | — | medium |
+| G. Authorized staff member accepts a current suggestion | completed | accepted | urgent |
+| H. Authorized staff member rejects it | completed | rejected | medium |
+
+Furkan explained why staff rejection leaves the analysis complete. Track
+job success, valid model responses and staff decisions separately. Even a
+false `needs_human_review` flag leaves the decision with the reviewer. A
+fresh analysis request after completion gets its own job ID.
+
+He proposed locking the ticket and suggestion in a consistent order,
+checking current access and freshness, and allowing only a pending row
+to change. Acceptance must commit the priority change, decision, reviewer
+membership and timestamp together. A competing reviewer must observe the
+first decision without overwriting it. Rejection keeps the ticket unchanged.
+
+Two transaction boundaries need tests in [Week 23](week-23-plan.md).
+
+- **Failure recording.** A rollback also undoes any job status written in
+  that transaction. After rolling back the insert in F, record the final
+  failure in a separate transaction and check it from a fresh session.
+- **Concurrent decisions.** If a conditional review update affects zero
+  rows, roll back any attempted priority change. Verify that exactly one
+  decision survives and the priority agrees with it.
+
+### Weekly outcome
+
+The five-field contract rejected an unsupported priority value. TR-002
+showed why an allowed value still needs evidence. The integration run
+preserved the current ticket on success and failure. The live development
+comparison exposed a trade-off between urgent recall and review accuracy.
+The six held-out cases remain reserved. Background jobs, staff decisions
+and the React controls are still planned.

@@ -20,8 +20,9 @@ on 24 development tickets, V2 caught all six urgent cases and raised one
 false alarm. Category and review accuracy declined. V1 remains the default,
 and six cases remain reserved for final evaluation.
 
-[Week 23](weekly-reports/week-23-plan.md) starts with the analysis request
-and its outbox record, then adds background processing and staff decisions.
+[Week 23](weekly-reports/week-23.md) began on 29 December. A fresh session
+read the queued job and its outbox record before HTTP 202. Repeating the
+request returned the same job. Worker delivery and staff review are next.
 See the [Month 6 plan](monthly-plans/month-06.md).
 
 ## Month 5 completed

@@ -1,6 +1,25 @@
 # Weekly Status
 
-## Current checkpoint — Week 22 learning review completed on 28 December 2026
+## Current checkpoint — Week 23 session 1 completed on 29 December 2026
+
+The [session report](weekly-reports/week-23.md) records the request contract,
+quota race and rollback checks. [OpsDesk PR #61](https://github.com/ozdemirr1/opsdesk/pull/61)
+contains the job and outbox migration, admission service, POST and status GET
+at `a520600`. A fresh session saw both rows before 202. A retry reused the job.
+New requests remain queued until analysis delivery is connected.
+
+Resume with [Week 23 session 2](weekly-reports/week-23-plan.md) on the existing
+`feature/week-23-ticket-ai-jobs` branches. Send only the job ID via the
+dispatcher and Redis to a real Celery worker. Recheck current access and use
+a fake provider outside the transaction. Verify zero calls after membership
+loss. Track calls and stored suggestions separately. Keep V1 and reserve the
+six held-out cases. Reassess the weekly estimate at session 3.
+
+Bootcamp PR #25 was still a draft at session close. Week 23 branches from
+its head so the new review can isolate this session. Check the PR base after
+the Week 22 merge. Merging requires a separate request.
+
+## Previous checkpoint — Week 22 learning review completed on 28 December 2026
 
 The [Sunday demonstration](weekly-reports/week-22.md#predictions-and-integration-evidence)
 passed all ten scenarios with the real SDK, simulated HTTP replies and

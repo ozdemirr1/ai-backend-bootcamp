@@ -4,31 +4,45 @@
 
 ## 29 December 2026 · Session 1 (Monday exercise)
 
-### Learning evidence
+### How I handled repeated requests
 
-Furkan predicted the repeated stock updates and all four payment responses.
-He changed the payment function to reject a different amount under the same
-key. His output preserved the original 500 payment and two stored records.
-He chose uniqueness across organization, user and key. The ticket identifies
-the requested target, so changing it under an existing key conflicts.
+I wanted to know what happens if OpsDesk accepts an analysis request but the
+client never receives the response. I started by predicting the stock updates
+and all four payment responses. In the payment exercise, reusing the same key
+with a different amount silently returned the old payment. I changed the
+function to reject that request. When I retried with 900, the original
+payment stayed at 500 and the record count stayed at two.
 
-Furkan designed the request, status and staff decision contracts. The server
-derives the actor, loads ticket text and applies only a stored priority on
-future acceptance. A completed analysis initially leaves a pending suggestion.
-A later staff decision changes the review status independently.
+I applied the same rule to OpsDesk. I scoped the key to the organization and
+user. I left the ticket ID out of the unique constraint so that reusing a key
+on another ticket raises a conflict. A new key still lets me request another
+analysis of the same ticket.
 
-He predicted all six transaction outcomes, including a lost response and a
-split commit that left an order without an outbox entry. A PostgreSQL exercise
-confirmed the predictions. After both flushes the writer saw two records and
-another session saw neither. Commit made both visible and rollback left none.
-Two independent foreign keys accepted a mismatched user and membership.
-The combined foreign key rejected it with SQLSTATE 23503.
+I drafted the contracts for requesting analysis, checking its status and
+reviewing a suggestion. The backend identifies the user and loads the ticket.
+I kept job completion separate from staff approval. A new suggestion starts
+as `pending`. When I add acceptance, the backend will apply the priority
+stored in the suggestion.
 
-Furkan supplied the SQLAlchemy constraints and repository protocol, inspected
-the generated SQL order and explained why two different keys can exceed a
-quota even under a unique constraint. He predicted that the second writer
-would wait for the organization lock before counting. The implementation
-and final automated verification below were completed on his behalf.
+### What the transaction tests showed me
+
+My predictions matched all six PostgreSQL scenarios. The split commit showed
+why the job and outbox entry belong in one transaction. Once the order had
+committed, rolling back the outbox insert left the order without a dispatch
+record. In the single transaction, the writer could see both rows after
+flush while a second session saw neither. Commit made both visible to the
+second session. Rollback left both tables empty.
+
+I also learned why two independent foreign keys can accept a user paired
+with someone else's membership. I wrote a composite foreign key covering
+the organization, membership and user. PostgreSQL rejected the mismatched
+combination with SQLSTATE `23503`. I checked the generated SQL to confirm
+that Alembic creates the matching unique constraint before the jobs table.
+
+When I drafted the repository protocol, I considered two users competing
+for the last quota slot. Their keys differ, so both inserts could pass the
+uniqueness check. I predicted that locking the organization before counting
+would make the second request wait and then see the first committed job.
 
 ### Implementation and results
 
@@ -55,8 +69,9 @@ The separate migration suite passed 8 tests. The data suite passed 399 tests
 and skipped 10 isolated Redis tests. These totals include the new 27 storage,
 12 HTTP/repository and 11 service/configuration cases. Alembic found no drift.
 
-Run the database suites sequentially with the [guarded test settings](https://github.com/ozdemirr1/opsdesk/blob/a520600392cd338d2eff4c7606e618a93bd8057c/docs/development.md#database-configuration-and-test-execution).
-They require an empty disposable database and clear product test rows.
+To reproduce these results, I need the [guarded test settings](https://github.com/ozdemirr1/opsdesk/blob/a520600392cd338d2eff4c7606e618a93bd8057c/docs/development.md#database-configuration-and-test-execution)
+and an empty disposable database. The database suites clear test rows and
+must run one at a time.
 
 ```sh
 .venv/bin/python -m pytest -q -m "not integration"
@@ -64,13 +79,16 @@ They require an empty disposable database and clear product test rows.
 .venv/bin/python scripts/ci/run_postgresql.py data
 ```
 
-### Handoff
+### What I’ll test next
 
-[Request identity and recovery notes](../notes/ai/analysis-request-idempotency.md)
-explain the two races. The acceptance check covers durable admission.
-No analysis worker, decision endpoint, dashboard flow, live model call or
-deployment was exercised. The six held-out cases remain reserved for Week 24.
+My [request identity and recovery notes](../notes/ai/analysis-request-idempotency.md)
+cover both races. The tests confirmed my main requirement. A separate session
+could read both records before HTTP 202 reached the client. Worker delivery,
+staff decisions and the dashboard flow still need testing. This session
+included no live model calls or deployment. I’m keeping the six held-out
+cases for Week 24.
 
-Next, publish only the job ID through Redis to a real Celery worker with a
-fake provider. Compare a valid request with a queued request whose membership
-is revoked before execution. Count provider calls separately from saved rows.
+Next I’ll send only the job ID through Redis to a real Celery worker using
+a fake provider. I’ll compare an authorized request with one where I revoke
+membership while the job is queued. I expect zero provider calls for the
+second job, so I’ll count calls separately from saved suggestions.

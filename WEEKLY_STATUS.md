@@ -1,6 +1,28 @@
 # Weekly Status
 
-## Current checkpoint — Week 23 session 1 completed on 29 December 2026
+## Current checkpoint — Week 23 session 2 · 30 December 2026
+
+The [session report](weekly-reports/week-23.md#30-december-2026--session-2-tuesday-exercise)
+records the dispatcher, Redis and real Celery worker check in
+[OpsDesk 46eb8b6](https://github.com/ozdemirr1/opsdesk/commit/46eb8b6cfd8b0b567173f6d62af281a307d6f3cb).
+Revocation while queued prevented the fake provider call. Revocation during
+the call prevented persistence. Both tickets kept their priorities. Worker
+delivery is test-only. No deployment or paid provider call took place.
+
+Resume with [session 3](weekly-reports/week-23-plan.md) on the existing
+`feature/week-23-ticket-ai-jobs` branches. Predict and measure provider
+calls and stored suggestions for a completed job delivered again, then for
+two concurrent deliveries. Reassess the 14–16 hour budget using actual
+time spent. Assign dates to any deferred expiry, interruption, transient
+failure and uncertain outcome tests. Keep V1 and reserve the six held-out
+cases for Week 24.
+
+[Bootcamp PR #26](https://github.com/ozdemirr1/ai-backend-bootcamp/pull/26)
+still targets the branch of draft PR #25. Check its base after #25 merges.
+Keep [OpsDesk PR #61](https://github.com/ozdemirr1/opsdesk/pull/61) open.
+Merging requires a separate request.
+
+## Previous checkpoint — Week 23 session 1 completed on 29 December 2026
 
 The [session report](weekly-reports/week-23.md) records the request contract,
 quota race and rollback checks. [OpsDesk PR #61](https://github.com/ozdemirr1/opsdesk/pull/61)

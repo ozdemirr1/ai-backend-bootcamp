@@ -22,7 +22,9 @@ and six cases remain reserved for final evaluation.
 
 [Week 23](weekly-reports/week-23.md) began on 29 December. A fresh session
 read the queued job and its outbox record before HTTP 202. Repeating the
-request returned the same job. Worker delivery and staff review are next.
+request returned the same job. On 30 December, a real Celery worker processed
+two requests through Redis with a fake provider. Removing membership while
+queued prevented the second call. Redelivery and concurrent execution are next.
 See the [Month 6 plan](monthly-plans/month-06.md).
 
 ## Month 5 completed

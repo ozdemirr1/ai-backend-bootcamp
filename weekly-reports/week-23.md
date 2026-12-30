@@ -92,3 +92,55 @@ Next I’ll send only the job ID through Redis to a real Celery worker using
 a fake provider. I’ll compare an authorized request with one where I revoke
 membership while the job is queued. I expect zero provider calls for the
 second job, so I’ll count calls separately from saved suggestions.
+
+## 30 December 2026 · Session 2 (Tuesday exercise)
+
+[OpsDesk 46eb8b6](https://github.com/ozdemirr1/opsdesk/commit/46eb8b6cfd8b0b567173f6d62af281a307d6f3cb) · [Delivery test](https://github.com/ozdemirr1/opsdesk/blob/46eb8b6/tests/integration/test_analysis_delivery.py) · [Transaction tests](https://github.com/ozdemirr1/opsdesk/blob/46eb8b6/tests/integration/test_analysis_worker.py)
+
+### When I check access
+
+I chose to send just the job UUID. A role copied into a message can go
+stale while the message waits. I expected revoking membership at that
+point to prevent the provider call. I also expected a different outcome
+if I moved the same change inside the call. The request could already
+have incurred a cost, but I could still prevent the suggestion from being saved.
+
+I split the worker into [two short transactions](../notes/ai/analysis-worker-transactions.md).
+The first checks current access and commits the running state. The second
+checks access and the ticket snapshot again before committing the pending
+suggestion and the completed job together. I kept the provider call outside
+both transactions so another session could still change membership.
+
+### What I observed
+
+The dispatcher published two UUIDs to Redis. A separate Celery process
+consumed them. I counted fake calls by task ID and checked the saved rows
+in a new PostgreSQL session. Both outbox rows showed `published`.
+
+| Condition | Job outcome | Fake calls | Pending suggestions | Ticket priority |
+| --- | --- | ---: | ---: | --- |
+| Active agent | completed | 1 | 1 | medium |
+| Membership removed after publication, before execution | failed / access_denied | 0 | 0 | medium |
+
+The authorized job proposed urgent priority. The status API returned
+`pending`. The former member received 404 for the job status URL.
+
+In a separate PostgreSQL test, I changed the timing of revocation. A second
+session saw `running` and acquired the job and membership locks with
+`NOWAIT` during the fake call. The result was one call, zero suggestions
+and a failed job with `access_denied`. A changed ticket timestamp alone
+also invalidated a response. An injected error after the suggestion flush
+rolled back the insert. A fresh session saw `internal_error` and no proposal.
+
+Ruff lint and formatting passed. The offline suite passed 1,024 tests.
+The guarded `opsdesk_product_test` data suite passed 424 tests, including
+the [Redis delivery check](https://github.com/ozdemirr1/opsdesk/blob/46eb8b6/docs/background-jobs.md#analysis-delivery-test).
+Ten tests for a separate Redis lab were skipped locally. Alembic found no
+schema drift. I used a fake provider throughout. No live model call or
+deployment took place.
+
+### Next experiment
+
+I’ll deliver the same completed job again, then try two consumers at once.
+I’ll compare the provider call count with the suggestion count and revisit
+the 14–16 hour estimate before adding more recovery scenarios.

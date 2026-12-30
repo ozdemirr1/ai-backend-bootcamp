@@ -9,6 +9,10 @@ Revocation while queued prevented the fake provider call. Revocation during
 the call prevented persistence. Both tickets kept their priorities. Worker
 delivery is test-only. No deployment or paid provider call took place.
 
+The [closing review](weekly-reports/week-23.md#closing-review) covers all
+four questions. The crash after a provider reply is a prediction. The
+existing worker skips a running job and has no automatic recovery for it.
+
 Resume with [session 3](weekly-reports/week-23-plan.md) on the existing
 `feature/week-23-ticket-ai-jobs` branches. Predict and measure provider
 calls and stored suggestions for a completed job delivered again, then for

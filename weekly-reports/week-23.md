@@ -139,6 +139,23 @@ Ten tests for a separate Redis lab were skipped locally. Alembic found no
 schema drift. I used a fake provider throughout. No live model call or
 deployment took place.
 
+### Closing review
+
+I explained why I commit `running` before the provider call. A separate
+reader can see the claim, and the worker releases its locks before waiting
+for the response. Revoking membership during that wait can prevent a write
+even though the call has already happened. Splitting the final commit could
+leave a pending suggestion attached to an unfinished job or a completed
+job without a suggestion.
+
+I traced a hypothetical crash after the provider replied and before the
+worker saved the result. I expect the job to stay `running` with no
+suggestion. If the message arrives again, the current worker returns
+`skipped` because it only claims queued jobs. A recovery policy that
+reopens the job could trigger a second paid call. `UNIQUE(job_id)`
+limits stored suggestions, so I need a separate call counter. I still
+need to test this failure window.
+
 ### Next experiment
 
 I’ll deliver the same completed job again, then try two consumers at once.
